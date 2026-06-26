@@ -1,0 +1,16 @@
+Daily Next-Day AQ Prediction: Timeseries vs Classification
+============================================================
+
+Model                    Timeseries Classification Winner        
+----------------------------------------------------------------
+J48_DecisionTree             0.6369         0.7601 Classification
+NaiveBayes                   0.6088         0.7364 Classification
+MLP                          0.6895         0.7847 Classification
+RandomForest                 0.6953         0.7925 Classification
+----------------------------------------------------------------
+Average                      0.6576         0.7684
+
+BEST RESULT
+  Dataset: classification
+  Model:   RandomForest
+  CV Acc:  0.7925

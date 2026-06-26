@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM2.5 Air Quality Dashboard (AirSense)</title>
+<script>
+  (function(){ var t = localStorage.getItem('airsense-theme'); document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dash-bg: #fafafa;
+    --dash-surface: #ffffff;
+    --dash-surface2: #f5f5f5;
+    --dash-border: #e5e5e5;
+    --dash-text: #171717;
+    --dash-text-sub: #525252;
+    --dash-muted: #737373;
+    --dash-grid: #eee;
+  }
+  [data-theme="dark"] {
+    --dash-bg: #0d1117;
+    --dash-surface: #161b22;
+    --dash-surface2: #21262d;
+    --dash-border: #30363d;
+    --dash-text: #e6edf3;
+    --dash-text-sub: #8b949e;
+    --dash-muted: #6e7681;
+    --dash-grid: #21262d;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--dash-bg);
+    color: var(--dash-text);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  .header {
+    background: var(--dash-surface);
+    border-bottom: 1px solid var(--dash-border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-left h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0; color: var(--dash-text); }
+  .header-left p { font-size: 0.8rem; opacity: 0.7; margin-top: 2px; color: var(--dash-text-sub); }
+  .header-badge {
+    font-size: 0.75rem;
+    color: var(--dash-text-sub);
+    line-height: 1.5;
+  }
+  .header .back-link {
+    display: inline-block;
+    color: var(--dash-text-sub);
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: var(--dash-surface2);
+    border: 1px solid var(--dash-border);
+    cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+    position: relative;
+    z-index: 10;
+    font-family: inherit;
+    text-decoration: none;
+  }
+  .header .back-link:hover { color: var(--dash-text); border-color: var(--dash-muted); background: var(--dash-surface2); }
+  .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .theme-toggle {
+    background: var(--dash-surface2);
+    border: 1px solid var(--dash-border);
+    color: var(--dash-text-sub);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .theme-toggle:hover { color: var(--dash-text); border-color: var(--dash-muted); }
+
+  .filter-bar {
+    background: var(--dash-surface);
+    border-bottom: 1px solid var(--dash-border);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .filter-label { font-size: 0.75rem; color: var(--dash-text-sub); }
+  .btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
+  .btn {
+    background: var(--dash-surface2);
+    border: 1px solid var(--dash-border);
+    color: var(--dash-text);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.12s;
+  }
+  .btn:hover { background: var(--dash-border); }
+  .btn.active-all { background: #238636; border-color: #2ea043; color: #fff; }
+  .btn.active-year { background: var(--dash-surface2); border-color: #58a6ff; color: #58a6ff; }
+
+  .container { padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 1000px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+  .kpi-card {
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .kpi-card.blue { border-left: 3px solid #58a6ff; }
+  .kpi-card.purple { border-left: 3px solid #a371f7; }
+  .kpi-card.green { border-left: 3px solid #3fb950; }
+  .kpi-card.red { border-left: 3px solid #f85149; }
+
+  .kpi-label { font-size: 0.7rem; color: var(--dash-text-sub); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .kpi-value { font-size: 1.4rem; font-weight: 600; line-height: 1; margin-bottom: 2px; }
+  .kpi-card.blue .kpi-value { color: #58a6ff; }
+  .kpi-card.purple .kpi-value { color: #a371f7; }
+  .kpi-card.green .kpi-value { color: #3fb950; }
+  .kpi-card.red .kpi-value { color: #f85149; }
+  .kpi-sub { font-size: 0.7rem; color: var(--dash-text-sub); }
+  .kpi-icon { position: absolute; top: 12px; right: 12px; font-size: 1.2rem; opacity: 0.2; }
+
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .chart-grid.full { grid-template-columns: 1fr; }
+  @media (max-width: 900px) { .chart-grid { grid-template-columns: 1fr; } }
+
+  .chart-card {
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .chart-title { font-size: 0.85rem; font-weight: 600; color: var(--dash-text); margin-bottom: 2px; }
+  .chart-subtitle { font-size: 0.7rem; color: var(--dash-text-sub); margin-bottom: 12px; }
+  .chart-wrapper { position: relative; width: 100%; }
+  .chart-wrapper canvas { display: block; }
+
+  .legend { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: var(--dash-text-sub); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .covid-note {
+    background: rgba(248,81,73,0.08);
+    border: 1px solid rgba(248,81,73,0.2);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: #f85149;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer { text-align: center; padding: 16px; font-size: 0.7rem; color: var(--dash-text-sub); border-top: 1px solid var(--dash-border); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>PM2.5 Air Quality Dashboard (AirSense)</h1>
+    <p>AQ level prediction — Annual and next-day · Data from training sets and comparison reports</p>
+  </div>
+  <div class="header-badge">
+    <div>Annual: Zone, station, PM2.5, weather</div>
+    <div>Daily: Timeseries / Classification datasets</div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+      <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+    </button>
+    <a href="/" class="back-link">← Back to prediction</a>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Year:</span>
+  <div class="btn-group" id="yearFilter">
+    <button class="btn active-all" onclick="setYear('all', this)">All years</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div id="dashAlert" class="covid-note" style="display: none;">
+    <span>⚠</span>
+    <span id="dashAlertText"></span>
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid">
+    <div class="kpi-card blue">
+      <span class="kpi-icon">📊</span>
+      <div class="kpi-label">Annual model</div>
+      <div class="kpi-value" id="kpi1">-</div>
+      <div class="kpi-sub" id="kpi1sub">Load status</div>
+    </div>
+    <div class="kpi-card purple">
+      <span class="kpi-icon">🔮</span>
+      <div class="kpi-label">Next-day model</div>
+      <div class="kpi-value" id="kpi2">-</div>
+      <div class="kpi-sub" id="kpi2sub">Load status</div>
+    </div>
+    <div class="kpi-card green">
+      <span class="kpi-icon">📈</span>
+      <div class="kpi-label">Best CV accuracy</div>
+      <div class="kpi-value" id="kpi3">-</div>
+      <div class="kpi-sub" id="kpi3sub">Daily dataset</div>
+    </div>
+    <div class="kpi-card red">
+      <span class="kpi-icon">🏆</span>
+      <div class="kpi-label">Best model</div>
+      <div class="kpi-value" id="kpi4">-</div>
+      <div class="kpi-sub" id="kpi4sub">From comparison</div>
+    </div>
+  </div>
+
+  <div class="chart-grid full" style="margin-bottom:16px">
+    <div class="chart-card">
+      <div class="chart-title">Annual PM2.5 trend (Annual dataset)</div>
+      <div class="chart-subtitle">Average PM2.5 max (µg/m³) per year, all zones/stations</div>
+      <div class="chart-wrapper" style="height:320px">
+        <canvas id="trendChart"></canvas>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1f75c4"></div>PM2.5 Max (avg per year)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid" style="margin-bottom:16px">
+    <div class="chart-card">
+      <div class="chart-title">Model accuracy (CV) — Daily</div>
+      <div class="chart-subtitle">Timeseries vs Classification dataset comparison</div>
+      <div class="chart-wrapper" style="height:280px">
+        <canvas id="modelChart"></canvas>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1f75c4"></div>Timeseries</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8b4fcf"></div>Classification</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">AQ level distribution (Annual dataset)</div>
+      <div class="chart-subtitle">Record count by air quality level</div>
+      <div class="chart-wrapper" style="height:280px; display:flex; align-items:center; justify-content:center;">
+        <canvas id="donutChart" style="max-height:260px; max-width:260px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid" style="margin-bottom:16px">
+    <div class="chart-card">
+      <div class="chart-title">Records per zone (Annual dataset)</div>
+      <div class="chart-subtitle">Station/record count by zone</div>
+      <div class="chart-wrapper" style="height:280px">
+        <canvas id="zoneChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Average PM2.5 per year</div>
+      <div class="chart-subtitle">PM2.5_Avg_1yr (µg/m³) average per year</div>
+      <div class="chart-wrapper" style="height:280px">
+        <canvas id="avgYearChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  AirSense · Data from pm25_weather_weka.csv and daily comparison report
+</div>
+
+<script>
+const API_BASE = '';
+let chartData = { comparison: [], annual_by_year: [], aq_distribution: [], zones: [] };
+let currentYear = 'all';
+let charts = {};
+
+function getChartTheme() {
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    bg: isDark ? '#161b22' : '#ffffff',
+    grid: isDark ? '#21262d' : '#e5e5e5',
+    text: isDark ? '#8b949e' : '#525252',
+    border: isDark ? '#30363d' : '#e5e5e5',
+  };
+}
+
+function applyTheme(theme) {
+  var isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('airsense-theme', isDark ? 'dark' : 'light');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+  if (label) label.textContent = isDark ? 'Light' : 'Dark';
+  location.reload();
+}
+(function() {
+  var btn = document.getElementById('themeToggle');
+  if (btn) btn.onclick = function() {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  };
+  var cur = document.documentElement.getAttribute('data-theme');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  if (icon) icon.textContent = cur === 'dark' ? '☀️' : '🌙';
+  if (label) label.textContent = cur === 'dark' ? 'Light' : 'Dark';
+})();
+
+
+const AQ_COLORS = {
+  Excellent: '#22d3ee',
+  Good: '#4ade80',
+  Moderate: '#fbbf24',
+  Unhealthy_Sensitive: '#fb923c',
+  Unhealthy: '#f87171',
+};
+
+function setYear(year, btn) {
+  currentYear = year;
+  document.querySelectorAll('#yearFilter .btn').forEach(b => b.className = 'btn');
+  if (btn) btn.className = 'btn active-year';
+  updateCharts();
+}
+
+async function loadData() {
+  try {
+    const [r1, r2] = await Promise.all([
+      fetch(API_BASE + '/api/dashboard'),
+      fetch(API_BASE + '/api/dashboard/charts'),
+    ]);
+    const dash = await r1.json();
+    const chartsResp = await r2.json();
+    chartData = {
+      comparison: chartsResp.comparison || [],
+      annual_by_year: chartsResp.annual_by_year || [],
+      aq_distribution: chartsResp.aq_distribution || [],
+      zones: chartsResp.zones || [],
+    };
+
+    document.getElementById('kpi1').textContent = dash.annual_loaded ? 'Loaded' : 'Not loaded';
+    document.getElementById('kpi1sub').textContent = dash.annual_loaded ? 'J48, NaiveBayes, MLP, RandomForest' : 'Run train_models.py';
+
+    document.getElementById('kpi2').textContent = dash.daily_loaded ? 'Loaded' : 'Not loaded';
+    document.getElementById('kpi2sub').textContent = dash.daily_loaded ? 'Classification / Timeseries' : 'Run train_daily_compare.py';
+
+    if (dash.best_cv_accuracy != null) {
+      document.getElementById('kpi3').textContent = (dash.best_cv_accuracy * 100).toFixed(1) + '%';
+      document.getElementById('kpi3sub').textContent = (dash.best_dataset || '—') + ' (CV)';
+    } else {
+      document.getElementById('kpi3').textContent = '—';
+      document.getElementById('kpi3sub').textContent = 'No comparison report';
+    }
+
+    document.getElementById('kpi4').textContent = (dash.best_model || '—').replace(/_/g, ' ');
+    document.getElementById('kpi4sub').textContent = dash.best_dataset ? 'Dataset: ' + dash.best_dataset : '—';
+
+    if (chartData.comparison.length > 0) {
+      document.getElementById('dashAlert').style.display = 'flex';
+      document.getElementById('dashAlertText').innerHTML = 'Dataset <strong>Classification</strong> gives higher CV accuracy than Timeseries for all daily models.';
+    } else {
+      document.getElementById('dashAlert').style.display = 'none';
+    }
+
+    buildYearFilter();
+    buildTrendChart();
+    buildModelChart();
+    buildDonutChart();
+    buildZoneChart();
+    buildAvgYearChart();
+  } catch (e) {
+    console.error(e);
+    document.getElementById('kpi1').textContent = '—';
+    document.getElementById('kpi2').textContent = '—';
+    document.getElementById('kpi3').textContent = '—';
+    document.getElementById('kpi4').textContent = '—';
+  }
+}
+
+function buildYearFilter() {
+  const years = [...new Set(chartData.annual_by_year.map(d => d.year))].sort((a, b) => a - b);
+  const container = document.getElementById('yearFilter');
+  container.innerHTML = '<button class="btn active-all" onclick="setYear(\'all\', this)">All years</button>';
+  years.forEach(y => {
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = y;
+    btn.onclick = () => setYear(y, btn);
+    container.appendChild(btn);
+  });
+}
+
+function getFilteredByYear(arr, keyYear) {
+  if (currentYear === 'all') return arr;
+  return arr.filter(d => d[keyYear || 'year'] === currentYear);
+}
+
+function buildTrendChart() {
+  var th = getChartTheme();
+  const data = getFilteredByYear(chartData.annual_by_year, 'year');
+  const labels = data.map(d => d.year);
+  const values = data.map(d => d.pm25_max_avg);
+
+  const ctx = document.getElementById('trendChart').getContext('2d');
+  if (charts.trend) charts.trend.destroy();
+
+  charts.trend = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        label: 'PM2.5 Max (avg µg/m³)',
+        data: values,
+        borderColor: '#1f75c4',
+        backgroundColor: 'rgba(31,117,196,0.08)',
+        borderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 5,
+        tension: 0.3,
+        fill: true,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: th.bg,
+          borderColor: th.border,
+          titleColor: th.text,
+          bodyColor: th.text,
+          callbacks: { label: function(c) { return ' ' + c.parsed.y.toFixed(1) + ' µg/m³'; } },
+        },
+      },
+      scales: {
+        x: { ticks: { color: th.text, maxTicksLimit: 12 }, grid: { color: th.grid } },
+        y: { ticks: { color: th.text, callback: v => v + ' µg/m³' }, grid: { color: th.grid } },
+      },
+    },
+  });
+}
+
+function buildModelChart() {
+  var th = getChartTheme();
+  const comp = chartData.comparison;
+  const labels = comp.map(r => (r.model || '').replace(/_/g, ' '));
+  const ts = comp.map(r => ((r.timeseries || 0) * 100));
+  const cl = comp.map(r => ((r.classification || 0) * 100));
+
+  const ctx = document.getElementById('modelChart').getContext('2d');
+  if (charts.model) charts.model.destroy();
+
+  charts.model = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Timeseries', data: ts, backgroundColor: 'rgba(31,117,196,0.85)', borderRadius: 4 },
+        { label: 'Classification', data: cl, backgroundColor: 'rgba(139,79,207,0.85)', borderRadius: 4 },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: th.text, font: { size: 11 } } },
+        tooltip: {
+          backgroundColor: th.bg,
+          borderColor: th.border,
+          callbacks: { label: c => ' ' + c.dataset.label + ': ' + c.parsed.y.toFixed(1) + '%' },
+        },
+      },
+      scales: {
+        x: { ticks: { color: th.text, font: { size: 10 } }, grid: { color: th.grid } },
+        y: { min: 0, max: 100, ticks: { color: th.text, callback: v => v + '%' }, grid: { color: th.grid } },
+      },
+    },
+  });
+}
+
+function buildDonutChart() {
+  var th = getChartTheme();
+  const dist = chartData.aq_distribution;
+  const labels = dist.map(d => d.level);
+  const data = dist.map(d => d.count);
+  const colors = labels.map(l => AQ_COLORS[l] || th.text);
+
+  const ctx = document.getElementById('donutChart').getContext('2d');
+  if (charts.donut) charts.donut.destroy();
+
+  charts.donut = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{ data, backgroundColor: colors, borderColor: th.bg, borderWidth: 2, hoverOffset: 8 }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: {
+        legend: { position: 'bottom', labels: { color: th.text, font: { size: 10 }, padding: 12 } },
+        tooltip: {
+          backgroundColor: th.bg,
+          callbacks: {
+            label: c => {
+              const total = c.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = total ? ((c.parsed / total) * 100).toFixed(1) : 0;
+              return ' ' + c.label + ': ' + c.parsed + ' records (' + pct + '%)';
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+function buildZoneChart() {
+  var th = getChartTheme();
+  const zones = chartData.zones;
+  const labels = zones.map(d => (d.zone || '').replace(/_/g, ' '));
+  const data = zones.map(d => d.count);
+
+  const ctx = document.getElementById('zoneChart').getContext('2d');
+  if (charts.zone) charts.zone.destroy();
+
+  charts.zone = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{ label: 'Record count', data, backgroundColor: 'rgba(31,117,196,0.7)', borderRadius: 4 }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: th.bg, borderColor: th.border },
+      },
+      scales: {
+        x: { ticks: { color: th.text }, grid: { color: th.grid } },
+        y: { ticks: { color: th.text, font: { size: 10 } }, grid: { color: th.grid } },
+      },
+    },
+  });
+}
+
+function buildAvgYearChart() {
+  var th = getChartTheme();
+  const data = getFilteredByYear(chartData.annual_by_year, 'year');
+  const labels = data.map(d => d.year);
+  const values = data.map(d => d.pm25_avg_yr);
+
+  const ctx = document.getElementById('avgYearChart').getContext('2d');
+  if (charts.avgYear) charts.avgYear.destroy();
+
+  charts.avgYear = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'PM2.5 Avg per year (µg/m³)',
+        data: values,
+        backgroundColor: 'rgba(139,79,207,0.7)',
+        borderRadius: 4,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: th.bg,
+          callbacks: { label: function(c) { return ' ' + c.parsed.y.toFixed(1) + ' µg/m³'; } },
+        },
+      },
+      scales: {
+        x: { ticks: { color: th.text }, grid: { color: th.grid } },
+        y: { ticks: { color: th.text, callback: v => v + ' µg/m³' }, grid: { color: th.grid } },
+      },
+    },
+  });
+}
+
+function updateCharts() {
+  buildTrendChart();
+  buildAvgYearChart();
+}
+
+loadData();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+Decision Tree (Annual) – Logic
+==================================================
+
+if Exceed_Pct <= -0.2878:
+  if PM25_Max <= -0.7203:
+    if PM25_Max <= -1.1223:
+      → Leaf: Excellent (samples=1)
+    else:
+      if Rain_Total_mm <= 2.4115:
+        if Province <= 42.5000:
+          if Temp_Avg_C <= 1.7852:
+            if Temp_Avg_C <= -0.0165:
+              → Leaf: Good (samples=1)
+            else:
+              if Temp_Avg_C <= 0.4074:
+                if Exceed_Pct <= -0.9910:
+                  → Leaf: Excellent (samples=1)
+                else:
+                  → Leaf: Moderate (samples=1)
+              else:
+                if Province <= 22.5000:
+                  → Leaf: Good (samples=1)
+                else:
+                  if Humidity_Avg_Pct <= 2.0564:
+                    if Total_Days <= 0.2816:
+                      → Leaf: Moderate (samples=1)
+                    else:
+                      → Leaf: Excellent (samples=1)
+                  else:
+                    if PM25_Min <= -0.9957:
+                      → Leaf: Moderate (samples=1)
+                    else:
+                      → Leaf: Good (samples=1)
+          else:
+            → Leaf: Good (samples=1)
+        else:
+          → Leaf: Good (samples=1)
+      else:
+        if PM25_Min <= 0.4354:
+          if PM25_Max <= -0.9533:
+            → Leaf: Excellent (samples=1)
+          else:
+            → Leaf: Good (samples=1)
+        else:
+          → Leaf: Good (samples=1)
+  else:
+    if PM25_Min <= -0.1983:
+      if Exceed_Pct <= -0.6261:
+        if Province <= 49.0000:
+          if Humidity_Avg_Pct <= 0.9477:
+            if PM25_Range <= -0.0971:
+              if PM25_Range <= -0.3706:
+                if Total_Days <= -3.9199:
+                  if Year <= -0.4875:
+                    → Leaf: Moderate (samples=1)
+                  else:
+                    → Leaf: Good (samples=1)
+                else:
+                  → Leaf: Good (samples=1)
+              else:
+                if Humidity_Avg_Pct <= 0.7392:
+                  → Leaf: Moderate (samples=1)
+                else:
+                  if Humidity_Avg_Pct <= 0.8819:
+                    → Leaf: Good (samples=1)
+                  else:
+                    → Leaf: Moderate (samples=1)
+            else:
+              → Leaf: Good (samples=1)
+          else:
+            → Leaf: Good (samples=1)
+        else:
+          → Leaf: Moderate (samples=1)
+      else:
+        if PM25_Max <= -0.1627:
+          if Zone <= 1.5000:
+            → Leaf: Moderate (samples=1)
+          else:
+            if Rain_Total_mm <= 0.5705:
+              if Temp_Avg_C <= -1.3590:
+                → Leaf: Good (samples=1)
+              else:
+                if PM25_Range <= -0.4620:
+                  → Leaf: Good (samples=1)
+                else:
+                  if Province <= 5.0000:
+                    → Leaf: Good (samples=1)
+                  else:
+                    → Leaf: Moderate (samples=1)
+            else:
+              → Leaf: Good (samples=1)
+        else:
+          → Leaf: Moderate (samples=1)
+    else:
+      if PM25_Max <= -0.4723:
+        if PM25_Range <= -0.6000:
+          → Leaf: Moderate (samples=1)
+        else:
+          if Exceed_Count <= -0.8800:
+            → Leaf: Good (samples=1)
+          else:
+            if Exceed_Pct <= -0.5122:
+              → Leaf: Moderate (samples=1)
+            else:
+              if Total_Days <= 0.3135:
+                → Leaf: Good (samples=1)
+              else:
+                → Leaf: Moderate (samples=1)
+      else:
+        if PM25_Max <= 0.8027:
+          if PM25_Min <= 3.2976:
+            → Leaf: Moderate (samples=1)
+          else:
+            → Leaf: Unhealthy_Sensitive (samples=1)
+        else:
+          → Leaf: Unhealthy_Sensitive (samples=1)
+else:
+  if Exceed_Pct <= 0.9429:
+    if Year <= 0.9535:
+      if PM25_Min <= 1.1510:
+        if Exceed_Pct <= -0.1328:
+          if PM25_Range <= 0.4099:
+            → Leaf: Moderate (samples=1)
+          else:
+            → Leaf: Unhealthy_Sensitive (samples=1)
+        else:
+          if PM25_Min <= 0.1901:
+            if Exceed_Pct <= 0.4716:
+              if Exceed_Pct <= 0.0158:
+                if Temp_Avg_C <= -0.8290:
+                  → Leaf: Unhealthy_Sensitive (samples=1)
+                else:
+                  → Leaf: Moderate (samples=1)
+              else:
+                → Leaf: Moderate (samples=1)
+            else:
+              if Humidity_Avg_Pct <= -0.2597:
+                if Zone <= 3.0000:
+                  → Leaf: Moderate (samples=1)
+                else:
+                  → Leaf: Unhealthy_Sensitive (samples=1)
+              else:
+                if Total_Days <= 0.3772:
+                  → Leaf: Moderate (samples=1)
+                else:
+                  → Leaf: Unhealthy_Sensitive (samples=1)
+          else:
+            if PM25_Range <= -0.2758:
+              → Leaf: Moderate (samples=1)
+            else:
+              if Total_Days <= -0.5555:
+                → Leaf: Moderate (samples=1)
+              else:
+                → Leaf: Unhealthy_Sensitive (samples=1)
+      else:
+        → Leaf: Unhealthy_Sensitive (samples=1)
+    else:
+      if PM25_Min <= -0.9343:
+        → Leaf: Good (samples=1)
+      else:
+        → Leaf: Moderate (samples=1)
+  else:
+    if PM25_Range <= 1.5238:
+      if Rain_Total_mm <= -1.7695:
+        → Leaf: Unhealthy (samples=1)
+      else:
+        if PM25_Max <= -0.2434:
+          if Zone <= 4.5000:
+            → Leaf: Moderate (samples=1)
+          else:
+            if Exceed_Pct <= 1.3541:
+              → Leaf: Moderate (samples=1)
+            else:
+              → Leaf: Unhealthy_Sensitive (samples=1)
+        else:
+          if WindSpeed_Max_Avg_kmh <= 1.2131:
+            if Exceed_Pct <= 1.0649:
+              if WindSpeed_Max_Avg_kmh <= 0.6024:
+                → Leaf: Unhealthy_Sensitive (samples=1)
+              else:
+                → Leaf: Moderate (samples=1)
+            else:
+              → Leaf: Unhealthy_Sensitive (samples=1)
+          else:
+            if Year <= 0.9535:
+              → Leaf: Unhealthy_Sensitive (samples=1)
+            else:
+              if Exceed_Pct <= 1.7185:
+                → Leaf: Moderate (samples=1)
+              else:
+                → Leaf: Unhealthy_Sensitive (samples=1)
+    else:
+      if PM25_Range <= 3.6999:
+        if Exceed_Pct <= 2.0360:
+          if PM25_Min <= 1.1919:
+            → Leaf: Unhealthy_Sensitive (samples=1)
+          else:
+            → Leaf: Unhealthy (samples=1)
+        else:
+          → Leaf: Unhealthy (samples=1)
+      else:
+        → Leaf: Unhealthy (samples=1)

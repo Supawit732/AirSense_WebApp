@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirSense — PM2.5 Air Quality Prediction</title>
+  <script>
+    (function(){
+      var th = localStorage.getItem('airsense-theme');
+      document.documentElement.setAttribute('data-theme', th === 'dark' ? 'dark' : 'light');
+      var lang = localStorage.getItem('airsense-lang') || 'en';
+      document.documentElement.setAttribute('lang', lang === 'th' ? 'th' : 'en');
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #fafafa;
+      --surface:   #fff;
+      --surface2:  #f5f5f5;
+      --surface3:  #eee;
+      --border:    #e5e5e5;
+      --text:      #171717;
+      --text-sub:  #525252;
+      --text-hint: #737373;
+      --accent:    #2563eb;
+      --radius-sm: 5px;
+      --radius:    6px;
+
+      --excellent:  #0ea5e9;
+      --good:       #22c55e;
+      --moderate:   #eab308;
+      --sensitive:  #f97316;
+      --unhealthy:  #ef4444;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+    }
+
+    /* ── Hero (minimal) ── */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-inner { max-width: 720px; flex: 1; min-width: 0; }
+    .hero-badge { display: none; }
+    .hero h1 {
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .hero p { color: var(--text-sub); font-size: .8125rem; line-height: 1.4; }
+    .aq-strip {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: .7rem; color: var(--text-hint);
+    }
+    .aq-pill {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .aq-pill .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Mode bar (minimal) ── */
+    .mode-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+    }
+    .mode-btn {
+      padding: 12px 16px;
+      background: none; border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-hint);
+      font-size: .8125rem; font-weight: 500;
+      cursor: pointer;
+      transition: color .15s, border-color .15s;
+    }
+    .mode-btn .badge { display: none; }
+    .mode-btn:hover { color: var(--text-sub); }
+    .mode-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+    .mode-bar a.mode-btn { text-decoration: none; }
+
+    /* ── Main layout ── */
+    .page { max-width: 960px; margin: 24px auto; padding: 0 20px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+    #tab-daily.active { grid-template-columns: 520px 1fr; }
+    @media (max-width: 960px) { .tab-panel.active, #tab-daily.active { grid-template-columns: 1fr; } }
+
+    /* ── Cards (minimal) ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+    }
+    .card + .card { margin-top: 12px; }
+
+    .card-head {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .card-icon {
+      width: 24px; height: 24px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; flex-shrink: 0;
+      background: var(--surface2);
+    }
+    .card-icon.blue, .card-icon.purple, .card-icon.teal { background: var(--surface2); }
+    .card-head h2 { font-size: .85rem; font-weight: 600; }
+    .card-head p { font-size: .75rem; color: var(--text-sub); margin-top: 1px; }
+
+    /* ── Step labels (minimal) ── */
+    .step-label {
+      font-size: .65rem; font-weight: 600; color: var(--text-hint);
+      text-transform: uppercase; letter-spacing: .05em;
+      margin: 0 0 6px;
+    }
+    .step-label::before, .step-label::after { display: none; }
+
+    /* ── Fields ── */
+    .fields-group { margin-bottom: 16px; }
+    .fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      font-size: .74rem; font-weight: 700;
+      color: var(--text-sub);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .field label .hint {
+      font-size: .67rem; font-weight: 500; color: var(--text-hint);
+    }
+    .auto-tag { font-size: .65rem; color: var(--text-hint); }
+    .csv-hint { font-size: .7rem; color: var(--text-hint); margin-top: 4px; line-height: 1.3; }
+
+    .field input, .field select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: .875rem;
+      outline: none;
+      width: 100%;
+      transition: border-color .2s;
+    }
+    .field input::placeholder { color: var(--text-hint); }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+    .field input[readonly] {
+      background: var(--surface2);
+      color: var(--text-sub);
+      cursor: default;
+    }
+    .field select option { background: var(--surface); color: var(--text); }
+
+    /* Lag inputs */
+    .lag-wrap {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px;
+      min-width: 0;
+    }
+    .lag-col {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      min-width: 0;
+    }
+    .lag-col .day-label {
+      font-size: .65rem; font-weight: 700; color: var(--text-hint);
+      text-align: center; line-height: 1.2; white-space: nowrap;
+    }
+    .lag-col:first-child .day-label { color: var(--accent); }
+    .lag-col input {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 4px;
+      color: var(--text); font-size: .85rem; text-align: center;
+      outline: none; width: 100%;
+      min-height: 38px; box-sizing: border-box;
+      transition: border-color .2s;
+    }
+    .lag-col:first-child input { border-color: var(--border); }
+    .lag-col input:focus { border-color: var(--accent); }
+    .lag-col input::placeholder {
+      color: var(--text-hint);
+      opacity: 0.7;
+    }
+    .lag-col input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .lag-hint {
+      font-size: .7rem; color: var(--text-hint); margin-top: 8px; text-align: center;
+    }
+
+    .confusion-section { margin-bottom: 16px; }
+    .confusion-section h3 {
+      font-size: .85rem; font-weight: 600; color: var(--text-sub);
+      margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+    }
+    .confusion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .confusion-item {
+      background: var(--surface); border-radius: 5px;
+      padding: 8px; text-align: center; border: 1px solid var(--border);
+    }
+    .confusion-item img {
+      max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto 6px;
+    }
+    .confusion-item.missing img { display: none; }
+    .confusion-item.missing::before {
+      content: 'Heatmap not generated yet'; display: block; padding: 32px 16px;
+      color: var(--text-hint); font-size: .85rem;
+    }
+    .confusion-item span { font-size: .8rem; color: var(--text-sub); }
+    .confusion-hint {
+      font-size: .8rem; color: var(--text-hint); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .confusion-hint code { background: var(--surface2); padding: 2px 5px; border-radius: 3px; }
+
+    /* ── Submit button (minimal) ── */
+    .btn-submit {
+      width: 100%; padding: 9px 14px;
+      background: var(--accent);
+      border: none; border-radius: 5px;
+      color: #fff; font-size: .85rem; font-weight: 500;
+      cursor: pointer;
+      transition: opacity .15s;
+      margin-top: 6px;
+    }
+    .btn-submit:hover { opacity: .92; }
+    .btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ── Right column ── */
+    .right-col { display: flex; flex-direction: column; gap: 20px; }
+
+    .placeholder {
+      text-align: center; padding: 40px 16px;
+      color: var(--text-hint); font-size: .875rem;
+    }
+    .placeholder .p-icon { font-size: 2rem; display: block; margin-bottom: 10px; opacity: .5; }
+    .placeholder p { line-height: 1.5; }
+    .placeholder strong { color: var(--text-sub); }
+
+    .stats-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .stat-chip {
+      flex: 1; min-width: 80px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+    }
+    .stat-chip .s-lbl { font-size: .7rem; color: var(--text-hint); margin-bottom: 2px; }
+    .stat-chip .s-val { font-size: .9rem; font-weight: 600; color: var(--text); }
+    .stat-chip .s-val.up   { color: var(--unhealthy); }
+    .stat-chip .s-val.down { color: var(--good); }
+    .stat-chip .s-val.flat { color: var(--text-sub); }
+
+    .consensus {
+      border-radius: 6px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px; border: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .consensus .c-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .consensus .c-label { font-size: .65rem; color: var(--text-hint); margin-bottom: 1px; }
+    .consensus .c-level { font-size: .95rem; font-weight: 600; }
+    .consensus .c-agree { font-size: .8rem; color: var(--text-sub); margin-top: 2px; }
+    .consensus.Excellent         { border-left: 3px solid var(--excellent); }
+    .consensus.Good              { border-left: 3px solid var(--good); }
+    .consensus.Moderate          { border-left: 3px solid var(--moderate); }
+    .consensus.Unhealthy_Sensitive { border-left: 3px solid var(--sensitive); }
+    .consensus.Unhealthy         { border-left: 3px solid var(--unhealthy); }
+    .consensus.Excellent .c-level         { color: var(--excellent); }
+    .consensus.Good .c-level              { color: var(--good); }
+    .consensus.Moderate .c-level          { color: var(--moderate); }
+    .consensus.Unhealthy_Sensitive .c-level { color: var(--sensitive); }
+    .consensus.Unhealthy .c-level         { color: var(--unhealthy); }
+
+    .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .model-grid { grid-template-columns: 1fr; } }
+
+    .model-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 12px;
+    }
+    .model-card .top-bar { display: none; }
+    .model-card.Excellent { border-left: 3px solid var(--excellent); }
+    .model-card.Good { border-left: 3px solid var(--good); }
+    .model-card.Moderate { border-left: 3px solid var(--moderate); }
+    .model-card.Unhealthy_Sensitive { border-left: 3px solid var(--sensitive); }
+    .model-card.Unhealthy { border-left: 3px solid var(--unhealthy); }
+
+    .mc-name { font-size: .7rem; color: var(--text-hint); margin-bottom: 6px; }
+    .mc-badge { font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+    .mc-badge.Excellent          { color: var(--excellent); }
+    .mc-badge.Good               { color: var(--good); }
+    .mc-badge.Moderate           { color: var(--moderate); }
+    .mc-badge.Unhealthy_Sensitive { color: var(--sensitive); }
+    .mc-badge.Unhealthy          { color: var(--unhealthy); }
+
+    .mc-conf-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .mc-conf-label { font-size: .75rem; color: var(--text-sub); }
+    .mc-conf-pct { font-size: .8rem; font-weight: 600; }
+    .bar-track { background: var(--surface2); border-radius: 99px; height: 4px; overflow: hidden; margin-bottom: 8px; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width .3s; }
+    .bar-fill.Excellent          { background: var(--excellent); }
+    .bar-fill.Good               { background: var(--good); }
+    .bar-fill.Moderate           { background: var(--moderate); }
+    .bar-fill.Unhealthy_Sensitive { background: var(--sensitive); }
+    .bar-fill.Unhealthy          { background: var(--unhealthy); }
+
+    .prob-toggle { font-size: .75rem; color: var(--accent); background: none; border: none; cursor: pointer; padding: 0; }
+    .prob-list { display: none; margin-top: 8px; }
+    .prob-list.open { display: block; }
+    .prob-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: .75rem; }
+    .prob-row .pr-lbl { color: var(--text-sub); flex: 1; }
+    .prob-row .pr-pct { font-weight: 600; width: 36px; text-align: right; }
+    .prob-row .pr-bar { flex: 2; height: 2px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+    .prob-row .pr-fill { height: 100%; border-radius: 99px; background: var(--accent); opacity: .4; }
+
+    .aq-legend { display: flex; flex-direction: column; gap: 6px; }
+    .aq-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      background: var(--surface2); border: 1px solid var(--border);
+    }
+    .aq-row .aq-icon { font-size: 1rem; width: 24px; text-align: center; flex-shrink: 0; }
+    .aq-row .aq-info { flex: 1; }
+    .aq-row .aq-name { font-size: .85rem; font-weight: 600; }
+    .aq-row .aq-range { font-size: .75rem; color: var(--text-hint); margin-top: 1px; }
+    .aq-row .aq-bar { width: 4px; height: 28px; border-radius: 2px; flex-shrink: 0; }
+
+    .how-steps { display: flex; flex-direction: column; gap: 6px; }
+    .how-step {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--surface2); border: 1px solid var(--border);
+    }
+    .how-step .num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--border); color: var(--text-sub);
+      font-size: .7rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .how-step .txt { font-size: .8rem; color: var(--text-sub); line-height: 1.4; }
+    .how-step .txt strong { color: var(--text); }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid var(--border); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin .6s linear infinite;
+      display: inline-block; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-box {
+      background: #fef2f2; border: 1px solid #fecaca;
+      color: #b91c1c; border-radius: var(--radius-sm);
+      padding: 12px 14px; font-size: .85rem; line-height: 1.5;
+    }
+    [data-theme="dark"] .error-box {
+      background: rgba(248,81,73,.12); border-color: rgba(248,81,73,.3);
+      color: #f85149;
+    }
+
+    /* Dark mode */
+    [data-theme="dark"] {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --surface2:  #21262d;
+      --surface3:  #30363d;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --text-sub:  #8b949e;
+      --text-hint: #6e7681;
+      --accent:    #58a6ff;
+      --excellent: #22d3ee;
+      --good:      #4ade80;
+      --moderate:  #fbbf24;
+      --sensitive: #fb923c;
+      --unhealthy: #f87171;
+    }
+
+    .theme-toggle {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: .75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--text-hint); }
+    .lang-toggle {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: .75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .lang-toggle:hover { color: var(--text); border-color: var(--text-hint); }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mode-bar .lang-btn { margin-left: auto; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>AirSense</h1>
+    <p>PM2.5 air quality prediction — Annual and next-day forecast.</p>
+    <div class="aq-strip">
+      <span class="aq-pill"><span class="dot" style="background:var(--excellent)"></span>Excellent</span>
+      <span class="aq-pill"><span class="dot" style="background:var(--good)"></span>Good</span>
+      <span class="aq-pill"><span class="dot" style="background:var(--moderate)"></span>Moderate</span>
+      <span class="aq-pill"><span class="dot" style="background:var(--sensitive)"></span>Unhealthy (Sensitive)</span>
+      <span class="aq-pill"><span class="dot" style="background:var(--unhealthy)"></span>Unhealthy</span>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <button type="button" class="lang-toggle" id="langToggle" title="ภาษา / Language" aria-label="Language">ไทย</button>
+    <button type="button" class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" aria-label="Theme">
+      <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+</div>
+
+<!-- ── Mode bar ── -->
+<div class="mode-bar">
+  <a href="/dashboard" class="mode-btn" style="text-decoration:none;color:inherit;">Dashboard</a>
+  <button class="mode-btn active" onclick="switchTab('annual',this)">Annual</button>
+  <button class="mode-btn" onclick="switchTab('daily',this)">Next-day</button>
+  <button class="mode-btn" onclick="switchTab('confusion',this)">Confusion Matrix</button>
+  <button type="button" class="mode-btn lang-btn" id="langToggleBar" title="ภาษา / Language">ไทย</button>
+</div>
+
+<div class="page">
+
+  <!-- ═══════════ ANNUAL TAB ═══════════ -->
+  <div id="tab-annual" class="tab-panel active">
+
+    <!-- Left: Form -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon blue">📊</div>
+          <div>
+            <h2>Annual</h2>
+            <p>Yearly aggregated data</p>
+          </div>
+        </div>
+
+        <form id="annualForm" novalidate>
+          <!-- Step 1 -->
+          <div class="fields-group">
+            <div class="step-label">Step 1 — Location & Year</div>
+            <div class="field">
+              <label>Year <span class="hint">2020 – 2030</span></label>
+              <input type="number" id="year" min="2020" max="2030" value="2024" />
+            </div>
+            <div class="fields-row">
+              <div class="field">
+                <label>Zone / Region</label>
+                <select id="zone"><option value="">— Select zone —</option></select>
+              </div>
+              <div class="field">
+                <label>Station Code</label>
+                <select id="province"><option value="">— Select —</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="fields-group">
+            <div class="step-label">Step 2 — PM2.5 Levels</div>
+            <div class="fields-row">
+              <div class="field">
+                <label>Highest PM2.5 (µg/m³)</label>
+                <input type="number" id="pm25_max" step="0.1" min="0" placeholder="e.g. 154.6" />
+              </div>
+              <div class="field">
+                <label>Lowest PM2.5 (µg/m³)</label>
+                <input type="number" id="pm25_min" step="0.1" min="0" placeholder="e.g. 12.0" />
+              </div>
+            </div>
+            <div class="field">
+              <label>PM2.5 Range <span class="auto-tag">Auto</span></label>
+              <input type="text" id="pm25_range" readonly placeholder="Calculated from Max − Min" />
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="fields-group">
+            <div class="step-label">Step 3 — Exceedance Days</div>
+            <div class="fields-row">
+              <div class="field">
+                <label>Days Over Standard <span class="hint">(days)</span></label>
+                <input type="number" id="exceed_count" min="0" placeholder="e.g. 93" />
+              </div>
+              <div class="field">
+                <label>Total Days Measured</label>
+                <input type="number" id="total_days" min="0" placeholder="e.g. 366" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Exceedance Rate (%) <span class="auto-tag">Auto</span></label>
+              <input type="text" id="exceed_pct" readonly placeholder="Days over / Total × 100" />
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="fields-group">
+            <div class="step-label">Step 4 — Weather Conditions</div>
+            <div class="fields-row">
+              <div class="field">
+                <label>Avg. Temperature <span class="hint">(°C)</span></label>
+                <input type="number" id="temp_avg_c" step="0.1" placeholder="e.g. 27.5" />
+              </div>
+              <div class="field">
+                <label>Avg. Humidity <span class="hint">(%)</span></label>
+                <input type="number" id="humidity_avg_pct" step="0.1" placeholder="e.g. 74.0" />
+              </div>
+            </div>
+            <div class="fields-row">
+              <div class="field">
+                <label>Avg. Max Wind Speed <span class="hint">(km/h)</span></label>
+                <input type="number" id="windspeed" step="0.1" placeholder="e.g. 13.3" />
+              </div>
+              <div class="field">
+                <label>Total Annual Rainfall <span class="hint">(mm)</span></label>
+                <input type="number" id="rain" min="0" placeholder="e.g. 1200" />
+              </div>
+            </div>
+          </div>
+
+          <div class="fields-group">
+            <div class="step-label">Or load from CSV</div>
+            <div class="field">
+              <label>Upload CSV (annual data)</label>
+              <input type="file" id="annualCsv" accept=".csv" />
+              <p class="csv-hint">Columns: Year, Zone, Province, PM25_Max, PM25_Min, Exceed_Count, Total_Days, Temp_Avg_C, Humidity_Avg_Pct, WindSpeed_Max_Avg_kmh, Rain_Total_mm</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="annualBtn">
+            Predict
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Results + Legend -->
+    <div class="right-col">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon teal">🎨</div>
+          <div><h2>AQ Level Guide</h2><p>5 levels based on PM2.5 concentration</p></div>
+        </div>
+        <div class="aq-legend">
+          <div class="aq-row"><span class="aq-icon">💙</span><div class="aq-info"><div class="aq-name" style="color:#22d3ee">Excellent</div><div class="aq-range">PM2.5 ≤ 15 µg/m³ — Air is clean, safe for everyone</div></div><div class="aq-bar" style="background:#22d3ee"></div></div>
+          <div class="aq-row"><span class="aq-icon">💚</span><div class="aq-info"><div class="aq-name" style="color:#4ade80">Good</div><div class="aq-range">PM2.5 15.1–25 µg/m³ — Acceptable air quality</div></div><div class="aq-bar" style="background:#4ade80"></div></div>
+          <div class="aq-row"><span class="aq-icon">💛</span><div class="aq-info"><div class="aq-name" style="color:#fbbf24">Moderate</div><div class="aq-range">PM2.5 25.1–37.5 µg/m³ — Sensitive groups take care</div></div><div class="aq-bar" style="background:#fbbf24"></div></div>
+          <div class="aq-row"><span class="aq-icon">🧡</span><div class="aq-info"><div class="aq-name" style="color:#fb923c">Unhealthy (Sensitive)</div><div class="aq-range">PM2.5 37.6–75 µg/m³ — Reduce outdoor activity</div></div><div class="aq-bar" style="background:#fb923c"></div></div>
+          <div class="aq-row"><span class="aq-icon">❤️</span><div class="aq-info"><div class="aq-name" style="color:#f87171">Unhealthy</div><div class="aq-range">PM2.5 &gt; 75 µg/m³ — Avoid outdoor exposure</div></div><div class="aq-bar" style="background:#f87171"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon purple">🤖</div>
+          <div><h2>Prediction Results</h2><p>Output from 4 machine learning models</p></div>
+        </div>
+        <div id="annualResults">
+          <div class="placeholder">
+            <span class="p-icon">📋</span>
+            <p>Complete the 4 steps on the left<br />and click <strong>Predict Air Quality Level</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ DAILY TAB ═══════════ -->
+  <!-- ═══════════ CONFUSION MATRIX TAB ═══════════ -->
+  <div id="tab-confusion" class="tab-panel">
+    <div class="card" style="grid-column: 1 / -1;">
+      <div class="card-head">
+        <div class="card-icon blue">📈</div>
+        <div>
+          <h2>Confusion Matrix</h2>
+          <p>Cross-validation heatmaps by model.</p>
+        </div>
+      </div>
+      <div class="confusion-section">
+        <h3>Annual Prediction Models</h3>
+        <div class="confusion-grid" id="confusionAnnual">
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/annual_J48_DecisionTree.png" alt="J48" onerror="this.parentElement.classList.add('missing')" /><span>J48 Decision Tree</span></div>
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/annual_NaiveBayes.png" alt="Naive Bayes" onerror="this.parentElement.classList.add('missing')" /><span>Naive Bayes</span></div>
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/annual_MLP.png" alt="MLP" onerror="this.parentElement.classList.add('missing')" /><span>MLP Neural Network</span></div>
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/annual_RandomForest.png" alt="Random Forest" onerror="this.parentElement.classList.add('missing')" /><span>Random Forest</span></div>
+        </div>
+      </div>
+      <div class="confusion-section">
+        <h3>Next-Day Forecast Models</h3>
+        <div class="confusion-grid" id="confusionDaily">
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/daily_J48_DecisionTree.png" alt="J48" onerror="this.parentElement.classList.add('missing')" /><span>J48 Decision Tree</span></div>
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/daily_NaiveBayes.png" alt="Naive Bayes" onerror="this.parentElement.classList.add('missing')" /><span>Naive Bayes</span></div>
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/daily_MLP.png" alt="MLP" onerror="this.parentElement.classList.add('missing')" /><span>MLP Neural Network</span></div>
+          <div class="confusion-item"><img src="/static/confusion_heatmaps/daily_RandomForest.png" alt="Random Forest" onerror="this.parentElement.classList.add('missing')" /><span>Random Forest</span></div>
+        </div>
+      </div>
+      <p class="confusion-hint">Run <code>train_models.py</code> and <code>train_daily_models.py</code> to generate/update heatmaps.</p>
+    </div>
+  </div>
+
+  <div id="tab-daily" class="tab-panel">
+
+    <!-- Left: Form -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon purple">🔮</div>
+          <div>
+            <h2>Next-Day Forecast</h2>
+            <p>Predict tomorrow's AQ level from 7-day history</p>
+          </div>
+        </div>
+
+        <form id="dailyForm" novalidate autocomplete="off">
+          <div class="fields-group">
+            <div class="step-label">Step 1 — Select Station</div>
+            <div class="field">
+              <label>Monitoring Station</label>
+              <select id="d-station"><option value="">— Loading stations… —</option></select>
+            </div>
+            <div class="field">
+              <label>Today's Date</label>
+              <input type="date" id="d-date" />
+            </div>
+          </div>
+
+          <div class="fields-group">
+            <div class="step-label">Step 2 — PM2.5 Last 7 Days (µg/m³)</div>
+            <p style="font-size:.76rem;color:var(--text-hint);margin-bottom:12px;line-height:1.5;">
+              Enter daily PM2.5 readings starting from <strong style="color:var(--accent)">today</strong> going back 7 days.
+            </p>
+            <div class="lag-wrap" id="lagGrid"></div>
+            <p class="lag-hint">Enter one number per box (e.g. 25.5 µg/m³)</p>
+          </div>
+
+          <button type="submit" class="btn-submit" id="dailyBtn">
+            Predict next day
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Results + How-it-works -->
+    <div class="right-col">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon blue">💡</div>
+          <div><h2>How It Works</h2><p>Next-day forecasting method</p></div>
+        </div>
+        <div class="how-steps">
+          <div class="how-step"><div class="num">1</div><div class="txt">Select your <strong>monitoring station</strong> and today's date</div></div>
+          <div class="how-step"><div class="num">2</div><div class="txt">Enter <strong>PM2.5 readings</strong> for the past 7 days (today = Day 1)</div></div>
+          <div class="how-step"><div class="num">3</div><div class="txt">Models analyze <strong>trend, mean, and pattern</strong> from your history</div></div>
+          <div class="how-step"><div class="num">4</div><div class="txt">Get <strong>tomorrow's predicted AQ Level</strong> from all 4 models</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon purple">🤖</div>
+          <div><h2>Prediction Results</h2><p>Output from 4 machine learning models</p></div>
+        </div>
+        <div id="dailyResults">
+          <div class="placeholder">
+            <span class="p-icon">🔮</span>
+            <p>Select a station and enter<br /><strong>7 days of PM2.5 readings</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── Theme (shared with dashboard via localStorage) ─────────────────────────
+function applyTheme(theme) {
+  var isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('airsense-theme', isDark ? 'dark' : 'light');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+  if (label) label.textContent = isDark ? 'Light' : 'Dark';
+}
+(function(){
+  var btn = document.getElementById('themeToggle');
+  if (btn) btn.onclick = function(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
+  var cur = document.documentElement.getAttribute('data-theme');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  if (icon) icon.textContent = cur === 'dark' ? '☀️' : '🌙';
+  if (label) label.textContent = cur === 'dark' ? 'Light' : 'Dark';
+})();
+
+// ── Constants ─────────────────────────────────────────────────────────────
+const AQ = {
+  Excellent:           { icon:'💙', label:'Excellent',             color:'#22d3ee' },
+  Good:                { icon:'💚', label:'Good',                  color:'#4ade80' },
+  Moderate:            { icon:'💛', label:'Moderate',              color:'#fbbf24' },
+  Unhealthy_Sensitive: { icon:'🧡', label:'Unhealthy (Sensitive)', color:'#fb923c' },
+  Unhealthy:           { icon:'❤️', label:'Unhealthy',             color:'#f87171' },
+};
+
+// ── Tab switch ─────────────────────────────────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Render consensus + 4 model cards ──────────────────────────────────────
+function renderResults(containerId, predictions) {
+  const preds = Object.values(predictions).map(r => r.prediction);
+  const counts = {};
+  preds.forEach(p => counts[p] = (counts[p]||0) + 1);
+  const top = Object.entries(counts).sort((a,b) => b[1]-a[1])[0];
+  const topLevel = top[0], topCount = top[1];
+  const aqTop = AQ[topLevel] || { icon:'❓', label: topLevel, color:'#fff' };
+  const agreeText = topCount === 4 ? 'All 4 models agree' : `${topCount} of 4 models agree`;
+
+  let html = `
+    <div class="consensus ${topLevel}">
+      <div class="c-icon">${aqTop.icon}</div>
+      <div>
+        <div class="c-label">Predicted AQ Level</div>
+        <div class="c-level">${aqTop.label}</div>
+        <div class="c-agree">${agreeText}</div>
+      </div>
+    </div>
+    <div class="model-grid">`;
+
+  for (const [, res] of Object.entries(predictions)) {
+    const pred = res.prediction;
+    const conf = res.confidence;
+    const aqInfo = AQ[pred] || { icon:'❓', label: pred, color:'#fff' };
+    let probRows = '';
+    const sortedProbs = Object.entries(res.probabilities).sort((a,b) => b[1]-a[1]);
+    const maxPct = sortedProbs[0][1];
+    sortedProbs.forEach(([cls, pct]) => {
+      const aqC = AQ[cls] || { label: cls };
+      const barW = maxPct > 0 ? Math.round(pct / maxPct * 100) : 0;
+      probRows += `
+        <div class="prob-row">
+          <div class="pr-lbl">${aqC.label}</div>
+          <div class="pr-bar"><div class="pr-fill" style="width:${barW}%"></div></div>
+          <div class="pr-pct">${pct.toFixed(1)}%</div>
+        </div>`;
+    });
+
+    html += `
+      <div class="model-card ${pred}">
+        <div class="top-bar"></div>
+        <div class="mc-name">${res.display_name}</div>
+        <div class="mc-badge ${pred}">${aqInfo.icon} ${aqInfo.label}</div>
+        <div class="mc-conf-row">
+          <span class="mc-conf-label">Confidence</span>
+          <span class="mc-conf-pct" style="color:${aqInfo.color}">${conf}%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${pred}" style="width:${conf}%"></div></div>
+        <button class="prob-toggle" onclick="toggleProb(this)">▸ All probabilities</button>
+        <div class="prob-list">${probRows}</div>
+      </div>`;
+  }
+  html += '</div>';
+  document.getElementById(containerId).innerHTML = html;
+}
+
+function toggleProb(btn) {
+  const list = btn.nextElementSibling;
+  list.classList.toggle('open');
+  btn.textContent = list.classList.contains('open') ? '▾ Hide' : '▸ All probabilities';
+}
+
+// ── Load zones / provinces ─────────────────────────────────────────────────
+let zoneProv = {};
+async function loadZoneProvinces() {
+  try {
+    zoneProv = await (await fetch('/api/zones-provinces')).json();
+    const sel = document.getElementById('zone');
+    Object.keys(zoneProv).sort().forEach(z => {
+      const o = document.createElement('option');
+      o.value = z; o.textContent = z.replace(/_/g,' ');
+      sel.appendChild(o);
+    });
+  } catch(e) { console.error(e); }
+}
+document.getElementById('zone').addEventListener('change', function() {
+  const ps = document.getElementById('province');
+  ps.innerHTML = '<option value="">— Select —</option>';
+  (zoneProv[this.value]||[]).forEach(p => {
+    const o = document.createElement('option'); o.value = p; o.textContent = p; ps.appendChild(o);
+  });
+});
+
+// ── Load stations ──────────────────────────────────────────────────────────
+async function loadStations() {
+  try {
+    const list = await (await fetch('/api/stations')).json();
+    const sel = document.getElementById('d-station');
+    sel.innerHTML = '<option value="">— Select a monitoring station —</option>';
+    list.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s.code; o.textContent = s.label; sel.appendChild(o);
+    });
+  } catch(e) { console.error(e); }
+}
+
+// ── Build lag grid ─────────────────────────────────────────────────────────
+function buildLagGrid() {
+  const labels = ['Today','Yesterday','2d ago','3d ago','4d ago','5d ago','6d ago'];
+  document.getElementById('lagGrid').innerHTML = labels.map((l,i) => `
+    <div class="lag-col">
+      <div class="day-label">${l}</div>
+      <input type="text" inputmode="decimal" id="lag_${i+1}" value="" placeholder="" required aria-label="PM2.5 ${l}" data-lag-idx="${i+1}" autocomplete="off" />
+    </div>`).join('');
+  // Allow only numbers and one decimal in lag inputs
+  document.querySelectorAll('#lagGrid input').forEach(inp => {
+    inp.addEventListener('input', function() {
+      this.value = this.value.replace(/[^\d.]/g, '').replace(/^(\d*\.)(.*)/, (_, a, b) => a + b.replace(/\./g, ''));
+    });
+  });
+}
+
+// ── Auto-calc (annual) ─────────────────────────────────────────────────────
+['pm25_max','pm25_min'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  const x = parseFloat(document.getElementById('pm25_max').value);
+  const n = parseFloat(document.getElementById('pm25_min').value);
+  document.getElementById('pm25_range').value = (!isNaN(x)&&!isNaN(n)) ? (x-n).toFixed(2)+' µg/m³' : '';
+}));
+['exceed_count','total_days'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  const c = parseFloat(document.getElementById('exceed_count').value);
+  const t = parseFloat(document.getElementById('total_days').value);
+  document.getElementById('exceed_pct').value = (!isNaN(c)&&!isNaN(t)&&t>0) ? (c/t*100).toFixed(2)+'%' : (c===0?'0.00%':'');
+}));
+
+// ── Annual CSV upload ───────────────────────────────────────────────────────
+const csvToForm = {
+  year: 'year', zone: 'zone', province: 'province',
+  pm25_max: 'pm25_max', pm25_min: 'pm25_min',
+  exceed_count: 'exceed_count', total_days: 'total_days',
+  temp_avg_c: 'temp_avg_c', humidity_avg_pct: 'humidity_avg_pct',
+  windspeed_max_avg_kmh: 'windspeed', rain_total_mm: 'rain'
+};
+document.getElementById('annualCsv').addEventListener('change', function(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = function() {
+    const text = r.result;
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) { alert('CSV needs a header row and at least one data row.'); return; }
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/\s+/g, '_'));
+    const row = lines[1].split(',').map(c => c.trim());
+    for (let i = 0; i < headers.length; i++) {
+      const key = headers[i];
+      const formId = csvToForm[key];
+      if (formId && row[i] !== undefined) {
+        const el = document.getElementById(formId);
+        if (el && !el.disabled) el.value = row[i];
+      }
+    }
+    document.getElementById('pm25_max').dispatchEvent(new Event('input'));
+    document.getElementById('exceed_count').dispatchEvent(new Event('input'));
+    document.getElementById('annualResults').innerHTML = '<div class="placeholder"><span class="p-icon">📄</span><p>Loaded from CSV. Click <strong>Predict</strong> to run.</p></div>';
+  };
+  r.readAsText(file, 'UTF-8');
+  e.target.value = '';
+});
+
+// ── Annual submit ──────────────────────────────────────────────────────────
+document.getElementById('annualForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('annualBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Running…';
+  document.getElementById('annualResults').innerHTML = '<div class="placeholder"><span class="p-icon">⏳</span><p>Running 4 models…</p></div>';
+  try {
+    const res = await fetch('/api/predict', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        year: parseInt(document.getElementById('year').value),
+        zone: document.getElementById('zone').value,
+        province: document.getElementById('province').value,
+        pm25_max: parseFloat(document.getElementById('pm25_max').value),
+        pm25_min: parseFloat(document.getElementById('pm25_min').value),
+        exceed_count: parseFloat(document.getElementById('exceed_count').value),
+        total_days: parseFloat(document.getElementById('total_days').value),
+        temp_avg_c: parseFloat(document.getElementById('temp_avg_c').value),
+        humidity_avg_pct: parseFloat(document.getElementById('humidity_avg_pct').value),
+        windspeed_max_avg_kmh: parseFloat(document.getElementById('windspeed').value),
+        rain_total_mm: parseFloat(document.getElementById('rain').value),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Server error');
+    renderResults('annualResults', data.predictions);
+  } catch(err) {
+    document.getElementById('annualResults').innerHTML = `<div class="error-box">⚠️ ${err.message}</div>`;
+  } finally {
+    btn.disabled = false; btn.innerHTML = 'Predict';
+  }
+});
+
+// ── Daily submit ───────────────────────────────────────────────────────────
+document.getElementById('dailyForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('dailyBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Running…';
+  document.getElementById('dailyResults').innerHTML = '<div class="placeholder"><span class="p-icon">⏳</span><p>Running 4 models…</p></div>';
+  try {
+    const payload = {
+      station: document.getElementById('d-station').value,
+      date: document.getElementById('d-date').value,
+    };
+    let valid = true;
+    for (let i = 1; i<=7; i++) {
+      const v = parseFloat(document.getElementById(`lag_${i}`).value);
+      if (isNaN(v) || v < 0) { valid = false; break; }
+      payload[`lag_${i}`] = v;
+    }
+    if (!valid) {
+      document.getElementById('dailyResults').innerHTML = '<div class="error-box">⚠️ Please enter valid PM2.5 numbers (≥ 0) for all 7 days.</div>';
+      btn.disabled = false; btn.innerHTML = 'Predict next day';
+      return;
+    }
+
+    const res = await fetch('/api/predict-daily', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Server error');
+
+    const c = data.computed;
+    const trendVal = Math.abs(c.trend_7d).toFixed(1);
+    const trendCls = c.trend_7d > 0 ? 'up' : c.trend_7d < 0 ? 'down' : 'flat';
+    const trendArrow = c.trend_7d > 0 ? '▲' : c.trend_7d < 0 ? '▼' : '→';
+
+    const statsHtml = `<div class="stats-row">
+      <div class="stat-chip"><div class="s-lbl">7-Day Average</div><div class="s-val">${c.roll_mean_7} µg/m³</div></div>
+      <div class="stat-chip"><div class="s-lbl">7-Day Peak</div><div class="s-val">${c.roll_max_7} µg/m³</div></div>
+      <div class="stat-chip"><div class="s-lbl">7-Day Low</div><div class="s-val">${c.roll_min_7} µg/m³</div></div>
+      <div class="stat-chip"><div class="s-lbl">Trend</div><div class="s-val ${trendCls}">${trendArrow} ${trendVal}</div></div>
+    </div>`;
+
+    document.getElementById('dailyResults').innerHTML = statsHtml;
+    renderResults('dailyResults', data.predictions);
+    document.getElementById('dailyResults').insertAdjacentHTML('afterbegin', statsHtml);
+  } catch(err) {
+    document.getElementById('dailyResults').innerHTML = `<div class="error-box">⚠️ ${err.message}</div>`;
+  } finally {
+    btn.disabled = false; btn.innerHTML = 'Predict next day';
+  }
+});
+
+// ── Init ───────────────────────────────────────────────────────────────────
+document.getElementById('d-date').value = new Date().toISOString().split('T')[0];
+loadZoneProvinces();
+loadStations();
+buildLagGrid();
+
+</script>
+</body>
+</html>

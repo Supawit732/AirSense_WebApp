@@ -1,0 +1,75 @@
+{
+  "comparison": [
+    {
+      "model": "J48_DecisionTree",
+      "timeseries": 0.6368551328817093,
+      "classification": 0.7601146131805158,
+      "winner": "Classification"
+    },
+    {
+      "model": "NaiveBayes",
+      "timeseries": 0.6088457529963522,
+      "classification": 0.7363514804202483,
+      "winner": "Classification"
+    },
+    {
+      "model": "MLP",
+      "timeseries": 0.6895228996583868,
+      "classification": 0.7847055078000637,
+      "winner": "Classification"
+    },
+    {
+      "model": "RandomForest",
+      "timeseries": 0.6953346650454519,
+      "classification": 0.7924673670805475,
+      "winner": "Classification"
+    }
+  ],
+  "average": {
+    "timeseries": 0.657639612645475,
+    "classification": 0.7684097421203439
+  },
+  "best": {
+    "dataset": "classification",
+    "mean_accuracy": 0.7924673670805475,
+    "model": "RandomForest"
+  },
+  "all_results": {
+    "timeseries": {
+      "J48_DecisionTree": {
+        "mean_accuracy": 0.6368551328817093,
+        "std_accuracy": 0.0012945332936895083
+      },
+      "NaiveBayes": {
+        "mean_accuracy": 0.6088457529963522,
+        "std_accuracy": 0.0005380194412612339
+      },
+      "MLP": {
+        "mean_accuracy": 0.6895228996583868,
+        "std_accuracy": 0.0007480296553589164
+      },
+      "RandomForest": {
+        "mean_accuracy": 0.6953346650454519,
+        "std_accuracy": 0.0021556771291740317
+      }
+    },
+    "classification": {
+      "J48_DecisionTree": {
+        "mean_accuracy": 0.7601146131805158,
+        "std_accuracy": 0.0012700686565867176
+      },
+      "NaiveBayes": {
+        "mean_accuracy": 0.7363514804202483,
+        "std_accuracy": 0.00020455114172820006
+      },
+      "MLP": {
+        "mean_accuracy": 0.7847055078000637,
+        "std_accuracy": 0.0009835106711207071
+      },
+      "RandomForest": {
+        "mean_accuracy": 0.7924673670805475,
+        "std_accuracy": 0.0024253187605855044
+      }
+    }
+  }
+}

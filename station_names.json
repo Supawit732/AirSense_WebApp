@@ -1,0 +1,957 @@
+{
+  "119T": {
+    "nameEN": "Thara Public Park",
+    "nameTH": "สวนสาธารณะธารา",
+    "area": "ต.ปากน้ำ อ.เมือง, กระบี่"
+  },
+  "02T": {
+    "nameEN": "Bansomdejchaopraya Rajabhat University",
+    "nameTH": "มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา",
+    "area": "แขวงหิรัญรูจี เขตธนบุรี, กรุงเทพฯ"
+  },
+  "03T": {
+    "nameEN": "Highway NO.3902 km.13 +600",
+    "nameTH": "ริมถนนทางหลวงหมายเลข 3902",
+    "area": "ริมถนนกาญจนาภิเษก เขตบางขุนเทียน, กรุงเทพฯ"
+  },
+  "05T": {
+    "nameEN": "Thai Meteorological Department",
+    "nameTH": "กรมอุตุนิยมวิทยาบางนา",
+    "area": "แขวงบางนา เขตบางนา, กรุงเทพฯ"
+  },
+  "12T": {
+    "nameEN": "Nonsi Witthaya School",
+    "nameTH": "โรงเรียนนนทรีวิทยา",
+    "area": "แขวงช่องนนทรี เขตยานนาวา, กรุงเทพฯ"
+  },
+  "50T": {
+    "nameEN": "Chulalongkorn Hospital",
+    "nameTH": "โรงพยาบาลจุฬาลงกรณ์",
+    "area": "ริมถนนพระราม 4 เขตปทุมวัน, กรุงเทพฯ"
+  },
+  "52T": {
+    "nameEN": "Thonburi Power Sub-Station",
+    "nameTH": "การไฟฟ้าย่อยธนบุรี",
+    "area": "ริมถนนอินทรพิทักษ์ เขตธนบุรี, กรุงเทพฯ"
+  },
+  "53T": {
+    "nameEN": "Chokchai Police Station",
+    "nameTH": "สถานีตำรวจนครบาลโชคชัย",
+    "area": "ริมถนนลาดพร้าว เขตวังทองหลาง, กรุงเทพฯ"
+  },
+  "54T": {
+    "nameEN": "National Housing Authority Dindaeng",
+    "nameTH": "การเคหะชุมชนดินแดง",
+    "area": "ริมถนนดินแดง เขตดินแดง, กรุงเทพฯ"
+  },
+  "59T": {
+    "nameEN": "The Government Public Relations Department",
+    "nameTH": "กรมประชาสัมพันธ์",
+    "area": "แขวงพญาไท เขตพญาไท, กรุงเทพฯ"
+  },
+  "61T": {
+    "nameEN": "Bodindecha Sing Singhaseni School",
+    "nameTH": "โรงเรียนบดินทรเดชา (สิงห์ สิงหเสนี)",
+    "area": "แขวงพลับพลา เขตวังทองหลาง, กรุงเทพฯ"
+  },
+  "BKP100T": {
+    "nameEN": "Bueng Kum District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบึงกุ่ม",
+    "area": "แขวงคลองกุ่ม เขตบึงกุ่ม"
+  },
+  "BKP101T": {
+    "nameEN": "Khlong Sam Wa District Office, Bangkok",
+    "nameTH": "สำนักงานเขตคลองสามวา",
+    "area": "เขตคลองสามวา, กรุงเทพฯ"
+  },
+  "BKP102T": {
+    "nameEN": "Chomthong District Office, Bangkok",
+    "nameTH": "สำนักงานเขตจอมทอง",
+    "area": "เขตจอมทอง, กรุงเทพฯ"
+  },
+  "BKP103T": {
+    "nameEN": "Bang Phlat District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบางพลัด",
+    "area": "ริมถนนจรัญสนิทวงศ์ เขตบางพลัด, กรุงเทพฯ"
+  },
+  "BKP104T": {
+    "nameEN": "Bang Khae District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบางแค",
+    "area": "เขตบางแค, กรุงเทพฯ"
+  },
+  "BKP105T": {
+    "nameEN": "Bang Khun Thian District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบางขุนเทียน",
+    "area": "ริมถนนพระราม 2 เขตบางขุนเทียน, กรุงเทพฯ"
+  },
+  "BKP114T": {
+    "nameEN": "Lumpini park",
+    "nameTH": "สวนลุมพินี ถนนพระราม 4 แขวงวังใหม่ เขตปทุมวัน",
+    "area": "สวนลุมพินี เขตปทุมวัน"
+  },
+  "BKP115T": {
+    "nameEN": "Wacchirabenchatat Park",
+    "nameTH": "สวนวชิรเบญจทัศ ถนนกำแพงเพชร 3 แขวงลาดยาว เขตจตุจักร",
+    "area": "สวนวชิรเบญจทัศ เขตจตุจักร"
+  },
+  "BKP116T": {
+    "nameEN": "Chatuchak Park",
+    "nameTH": "สวนจตุจักร ถนนพหลโยธิน แขวงจตุจักร เขตจตุจักร",
+    "area": "สวนจตุจักร เขตจตุจักร"
+  },
+  "BKP117T": {
+    "nameEN": "Suan Luang Rama IX",
+    "nameTH": "สวนหลวง ร.9 ถนนเฉลิมพระเกียรติ ร.9 แขวงหนองบอน เขตประเวศ",
+    "area": "สวนหลวง ร.9 เขตประเวศ"
+  },
+  "BKP118T": {
+    "nameEN": "60th Anniversary of Queen Sirikit Park ,Kheha Romklao Road, Lat Krabang, Bangkok",
+    "nameTH": "สวน 60 พรรษาสมเด็จพระนางเจ้าพระบรมราชินีนาถ ถนนเคหะร่มเกล้า เขตลาดกระบัง",
+    "area": "สวน 60 พรรษาสมเด็จพระนางเจ้าพระบรมราชินีนาถ เขตลาดกระบัง"
+  },
+  "BKP119T": {
+    "nameEN": "Benchasiri Park",
+    "nameTH": "อุทยานเบญจสิริ",
+    "area": "อุทยานเบญจสิริ เขตคลองเตย"
+  },
+  "BKP120T": {
+    "nameEN": "Rommani Thungsikan Park",
+    "nameTH": "สวนรมณีย์ทุ่งสีกัน",
+    "area": "สวนรมณีย์ทุ่งสีกัน เขตดอนเมือง"
+  },
+  "BKP121T": {
+    "nameEN": "Thonburirom Park",
+    "nameTH": "สวนธนบุรีรมย์",
+    "area": "สวนธนบุรีรมย์ เขตทุ่งครุ"
+  },
+  "BKP122T": {
+    "nameEN": "Benjakitti Park",
+    "nameTH": "สวนเบญจกิติ",
+    "area": "สวนเบญจกิติ เขตคลองเตย"
+  },
+  "BKP123T": {
+    "nameEN": "Queen Sirikit Park",
+    "nameTH": "สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ",
+    "area": "สวนสมเด็จพระนางเจ้าสิริกิติ์ฯ เขตจตุจักร"
+  },
+  "BKP124T": {
+    "nameEN": "80th Anniversary Commemoration Park",
+    "nameTH": "สวนเฉลิมพระเกียรติ 80 พรรษา",
+    "area": "สวนเฉลิมพระเกียรติ 80 พรรษา เขตบางกอกน้อย"
+  },
+  "BKP125T": {
+    "nameEN": "Serithai Park",
+    "nameTH": "สวนเสรีไทย",
+    "area": "สวนเสรีไทย เขตบึงกุ่ม"
+  },
+  "BKP126T": {
+    "nameEN": "Bang Khae Phirom Park",
+    "nameTH": "สวนบางแคภิรมย์",
+    "area": "สวนบางแคภิรมย์ เขตบางแค"
+  },
+  "BKP127T": {
+    "nameEN": "Thawee Wanarom Park",
+    "nameTH": "สวนทวีวนารมย์",
+    "area": "สวนทวีวนารมย์ เขตทวีวัฒนา"
+  },
+  "BKP128T": {
+    "nameEN": "Phra Nakhon Park",
+    "nameTH": "สวนพระนคร",
+    "area": "สวนพระนคร เขตลาดกระบัง"
+  },
+  "BKP129T": {
+    "nameEN": "Nong Chok Park",
+    "nameTH": "สวนหนองจอก",
+    "area": "สวนหนองจอก เขตหนองจอก"
+  },
+  "BKP130T": {
+    "nameEN": "Ramintra Sports Park",
+    "nameTH": "สวนกีฬารามอินทรา",
+    "area": "สวนกีฬารามอินทรา เขตบางเขน"
+  },
+  "BKP131T": {
+    "nameEN": "Public Park to commemorate the sixth anniversary of His Majesty the King",
+    "nameTH": "สวนสาธารณะเฉลิมพระเกียรติ 6 รอบพระชนมพรรษา",
+    "area": "สวนสาธารณะเฉลิมพระเกียรติ 6 รอบพระชนมพรรษา เขตบางคอแหลม"
+  },
+  "BKP133T": {
+    "nameEN": "Rama VIII Park",
+    "nameTH": "สวนหลวงพระราม 8",
+    "area": "สวนหลวงพระราม 8 เขตบางพลัด"
+  },
+  "BKP56T": {
+    "nameEN": "Din Dang, Bangkok",
+    "nameTH": "สำนักงานเขตดินแดง กรุงเทพฯ",
+    "area": "ริมถนนวิภาวดีรังสิต, เขตดินแดง, กรุงเทพฯ"
+  },
+  "BKP57T": {
+    "nameEN": "Phra Kanong District Office,  Bangkok",
+    "nameTH": "สำนักงานเขตพระโขนง กรุงเทพฯ",
+    "area": "ริมถนนสุขุมวิท เขตพระโขนง, กรุงเทพฯ"
+  },
+  "BKP58T": {
+    "nameEN": "Rat Burana District Office,  Bangkok",
+    "nameTH": "สำนักงานเขตราษฎร์บูรณะ กรุงเทพฯ",
+    "area": "ริมถนนราษฎร์บูรณะ, เขตราษฎร์บูรณะ, กรุงเทพฯ"
+  },
+  "BKP59T": {
+    "nameEN": "Ratchathewi District Office, Bangkok",
+    "nameTH": "สำนักงานเขตราชเทวี กรุงเทพฯ",
+    "area": "ริมถนนพญาไท เขตราชเทวี, กรุงเทพฯ"
+  },
+  "BKP60T": {
+    "nameEN": "Dusit District Office, Bangkok",
+    "nameTH": "ริมสวนหย่อมตรงข้ามสำนักงานเขตดุสิต",
+    "area": "ริมถนนพระราม 5 เขตดุสิต, กรุงเทพฯ"
+  },
+  "BKP61T": {
+    "nameEN": "National Economic and Social Development Council Office",
+    "nameTH": "สำนักงานคณะกรรมการพัฒนาเศรษฐกิจและสังคมแห่งชาติ",
+    "area": "ริมถนนกรุงเกษม เขตป้อมปราบศัตรูพ่าย, กรุงเทพฯ"
+  },
+  "BKP62T": {
+    "nameEN": "Odeon Circus",
+    "nameTH": "วงเวียนโอเดียน",
+    "area": "ริมถนนตรีมิตร วงเวียนโอเดียน์ เขตสัมพันธวงศ์, กรุงเทพฯ"
+  },
+  "BKP63T": {
+    "nameEN": "Army Apartment Sam Sen",
+    "nameTH": "แฟลตทหารบก สามเสน",
+    "area": "ริมถนนพระราม 6 เขตพญาไท, กรุงเทพฯ"
+  },
+  "BKP64T": {
+    "nameEN": "Wang Thonglang District Office, Bangkok",
+    "nameTH": "สำนักงานเขตวังทองหลาง",
+    "area": "ริมถนนลาดพร้าว ซอยลาดพร้าว 95 เขตวังทองหลาง, กรุงเทพฯ"
+  },
+  "BKP65T": {
+    "nameEN": "Samyan Mitrtown",
+    "nameTH": "สามย่านมิตรทาวน์",
+    "area": "ริมถนนพระรามที่ 4 หน้าสามย่านมิตรทาวน์ เขตปทุมวัน, กรุงเทพฯ"
+  },
+  "BKP66T": {
+    "nameEN": "Bangrak Lovely Plaza",
+    "nameTH": "ลานบางรักเลิฟลี่ พลาซ่า",
+    "area": "ริมถนนนราธิวาส เขตบางรัก, กรุงเทพฯ"
+  },
+  "BKP67T": {
+    "nameEN": "Sathon District Office, Bangkok",
+    "nameTH": "สำนักงานเขตสาทร",
+    "area": "แขวงทุ่งวัดดอน เขตสาทร, กรุงเทพฯ"
+  },
+  "BKP69T": {
+    "nameEN": "Bank of Ayuthaya Head Office Yan Nawa, Bangkok",
+    "nameTH": "ธนาคารกรุงศรีอยุธยา สำนักงานใหญ่",
+    "area": "ริมถนนพระราม 3 เขตยานนาวา, กรุงเทพฯ"
+  },
+  "BKP70T": {
+    "nameEN": "Soi Sukhumwit 63 Roadside Wattana, Bangkok",
+    "nameTH": "ริมถนนซอยสุขุมวิท 63",
+    "area": "ริมถนนซอยสุขุมวิท 63 เขตวัฒนา, กรุงเทพฯ"
+  },
+  "BKP71T": {
+    "nameEN": "Suan Luang District Office, Bangkok",
+    "nameTH": "สำนักงานเขตสวนหลวง",
+    "area": "ริมถนนพัฒนาการ เขตสวนหลวง, กรุงเทพฯ"
+  },
+  "BKP72T": {
+    "nameEN": "Big C Supercenter Bang Na",
+    "nameTH": "บิ๊กซี ซุปเปอร์เซ็นเตอร์ บางนา",
+    "area": "ริมถนนบางนา-ตราด เขตบางนา, กรุงเทพฯ"
+  },
+  "BKP73T": {
+    "nameEN": "Kasertsart University",
+    "nameTH": "มหาวิทยาลัยเกษตรศาสตร์",
+    "area": "ริมถนนพหลโยธิน แยก ม.เกษตรศาสตร์ เขตจตุจักร, กรุงเทพฯ"
+  },
+  "BKP74T": {
+    "nameEN": "Don Mueng District Office, Bangkok",
+    "nameTH": "สำนักงานเขตดอนเมือง",
+    "area": "เขตดอนเมือง, กรุงเทพฯ"
+  },
+  "BKP75T": {
+    "nameEN": "Sai Mai District Office, Bangkok",
+    "nameTH": "สำนักงานเขตสายไหม",
+    "area": "ริมถนนสุขาภิบาล5 เขตสายไหม, กรุงเทพฯ"
+  },
+  "BKP76T": {
+    "nameEN": "Bang Kapi District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบางกะปิ",
+    "area": "ริมถนนนวมินทร์ แยกบางกะปิ เขตบางกะปิ, กรุงเทพฯ"
+  },
+  "BKP77T": {
+    "nameEN": "Suan Sayam-Ram Intra Intersection",
+    "nameTH": "แยกสวนสยาม-รามอินทรา",
+    "area": "แยกสวนสยาม-รามอินทรา เขตคันนายาว, กรุงเทพฯ"
+  },
+  "BKP78T": {
+    "nameEN": "Lat Krabang Hospital",
+    "nameTH": "โรงพยาบาลลาดกระบัง",
+    "area": "ริมถนนลาดกระบัง เขตลาดกระบัง, กรุงเทพฯ"
+  },
+  "BKP79T": {
+    "nameEN": "Chaloem Phrakiat Rama 9 Park Min buri, Bangkok",
+    "nameTH": "สวนเฉลิมพระเกียรติ ร.9",
+    "area": "ริมถนนสีหบุรานุกิจ เขตมีนบุรี, กรุงเทพฯ"
+  },
+  "BKP80T": {
+    "nameEN": "Nong Chok District Office, Bangkok",
+    "nameTH": "สำนักงานเขตหนองจอก",
+    "area": "ริมถนนเลียบวารี เขตหนองจอก, กรุงเทพฯ"
+  },
+  "BKP81T": {
+    "nameEN": "Seacon Square",
+    "nameTH": "ซีคอน สแควร์",
+    "area": "ริมถนนศรีนครินทร์ เขตประเวศ, กรุงเทพฯ"
+  },
+  "BKP82T": {
+    "nameEN": "Mahaisawan Intersection",
+    "nameTH": "แยกมไหศวรรย์",
+    "area": "ริมถนนรัชดาภิเษก-ท่าพระ เขตธนบุรี, กรุงเทพฯ"
+  },
+  "BKP83T": {
+    "nameEN": "Library under King Taksin Bridge",
+    "nameTH": "ห้องสมุดใต้สะพานสมเด็จพระเจ้าตากสิน",
+    "area": "ริมถนนเจริญนคร เขตคลองสาน, กรุงเทพฯ"
+  },
+  "BKP84T": {
+    "nameEN": "Tha phra Intersection",
+    "nameTH": "สี่แยกท่าพระ",
+    "area": "ริมถนนแยกท่าพระ เขตบางกอกใหญ่, กรุงเทพฯ"
+  },
+  "BKP85T": {
+    "nameEN": "Bangkok Noi Train Police Station",
+    "nameTH": "สถานีตำรวจรถไฟบางกอกน้อย",
+    "area": "ริมถนนซอยนิคมบ้านพักรถไฟธนบุรี 5 เขตบางกอกน้อย, กรุงเทพฯ"
+  },
+  "BKP86T": {
+    "nameEN": "Phutthamonthon 1 - Borommaratchachonnani Intersection",
+    "nameTH": "ถนนพุทธมณฑลสาย 1 ตัดกับถนนบรมราชชนนี",
+    "area": "ริมถนนพุทธมณฑล 1 เขตตลิ่งชัน, กรุงเทพฯ"
+  },
+  "BKP87T": {
+    "nameEN": "Thon Buri Market Sanam Luang 2",
+    "nameTH": "ตลาดธนบุรีสนามหลวง 2",
+    "area": "ริมถนนคลองทวีวัฒนา เขตทวีวัฒนา, กรุงเทพฯ"
+  },
+  "BKP88T": {
+    "nameEN": "Siam University",
+    "nameTH": "มหาวิทยาลัยสยาม",
+    "area": "ริมถนนเพชรเกษม เขตภาษีเจริญ, กรุงเทพฯ"
+  },
+  "BKP89T": {
+    "nameEN": "Ma Charean Roadside, Petcha Kasem 8, Nong Khaem",
+    "nameTH": "ริมถนนมาเจริญ เพชรเกษม 8, เขตหนองแขม",
+    "area": "ริมถนนมาเจริญ เพชรเกษม 81 เขตหนองแขม, กรุงเทพฯ"
+  },
+  "BKP90T": {
+    "nameEN": "Bang Bon 5 Market",
+    "nameTH": "ตลาดบางบอน 5",
+    "area": "ริมถนนเอกชัย เขตบางบอน, กรุงเทพฯ"
+  },
+  "BKP91T": {
+    "nameEN": "King Mongkut's University of Technology Thonburi",
+    "nameTH": "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี",
+    "area": "ริมถนนประชาอุทิศ เขตทุ่งครุ, กรุงเทพฯ"
+  },
+  "BKP92T": {
+    "nameEN": "Phra Nakhon District Office, Bangkok",
+    "nameTH": "สำนักงานเขตพระนคร",
+    "area": "ริมถนนสามเสน เขตพระนคร, กรุงเทพฯ"
+  },
+  "BKP93T": {
+    "nameEN": "Huai Khwang District Office, Bangkok",
+    "nameTH": "สำนักงานเขตห้วยขวาง",
+    "area": "เขตห้วยขวาง, กรุงเทพฯ"
+  },
+  "BKP94T": {
+    "nameEN": "Khlong Toei District Office, Bangkok",
+    "nameTH": "สำนักงานเขตคลองเตย",
+    "area": "แขวงคลองเตย เขตคลองเตย, กรุงเทพฯ"
+  },
+  "BKP95T": {
+    "nameEN": "Bang Sue District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบางซื่อ",
+    "area": "แขวงบางซื่อ เขตบางซื่อ, กรุงเทพฯ"
+  },
+  "BKP96T": {
+    "nameEN": "Ladphrao District Office, Bangkok",
+    "nameTH": "สำนักงานเขตลาดพร้าว",
+    "area": "เขตลาดพร้าว, กรุงเทพฯ"
+  },
+  "BKP97T": {
+    "nameEN": "Lak Si District Office, Bangkok",
+    "nameTH": "สำนักงานเขตหลักสี่",
+    "area": "แขวงทุ่งสองห้อง เขตหลักสี่, กรุงเทพฯ"
+  },
+  "BKP98T": {
+    "nameEN": "Bang Khen District Office, Bangkok",
+    "nameTH": "สำนักงานเขตบางเขน",
+    "area": "ริมถนนพหลโยธิน เขตบางเขน, กรุงเทพฯ"
+  },
+  "BKP99T": {
+    "nameEN": "Saphan Sung District Office, Bangkok",
+    "nameTH": "สำนักงานเขตสะพานสูง",
+    "area": "เขตสะพานสูง, กรุงเทพฯ"
+  },
+  "O10": {
+    "nameEN": "National Housing Authority Klongchan",
+    "nameTH": "เคหะชุมชนคลองจั่น",
+    "area": "แขวงคลองจั่น, เขตบางกะปิ,กรุงเทพฯ"
+  },
+  "79T": {
+    "nameEN": "Kanchanaburi Meteorological Station",
+    "nameTH": "สถานีอุตุนิยมวิทยา จ.กาญจนบุรี",
+    "area": "ต.บ้านเหนือ อ.เมือง, กาญจนบุรี"
+  },
+  "107T": {
+    "nameEN": "KAENG DON KLANG PARK",
+    "nameTH": "สวนสาธารณะแก่งดอนกลาง",
+    "area": "ต.กาฬสินธุ์ อ.เมือง, กาฬสินธ์ุ"
+  },
+  "94T": {
+    "nameEN": "Sirichit Thai Cultural Conservation Ground",
+    "nameTH": "ลานอนุรักษ์วัฒนธรรมไทยสิริจิตอุทยาน",
+    "area": "ต.ในเมือง อ.เมือง, กำแพงเพชร"
+  },
+  "46T": {
+    "nameEN": "Hydrogeological Group Water Resources Regional Office4 khonkaen",
+    "nameTH": "ส่วนอุทกวิทยา สำนักงานทรัพยากรน้ำภาคที่4 ขอนแก่น",
+    "area": "ต.ในเมือง อ.เมือง, ขอนแก่น"
+  },
+  "100T": {
+    "nameEN": "Chanthaburi Meteorological Station",
+    "nameTH": "สถานีอุตุนิยมวิทยาจันทบุรี",
+    "area": "ต.วัดใหม่ อ.เมือง, จันทบุรี"
+  },
+  "60T": {
+    "nameEN": "Municipality Office Tungsadao",
+    "nameTH": "สำนักงานเทศบาลตำบลทุ่งสะเดา",
+    "area": "ต.วังเย็น อ.แปลงยาว, ฉะเชิงเทรา"
+  },
+  "32T": {
+    "nameEN": "Laem Chabang Municipal Stadium",
+    "nameTH": "สนามกีฬาเทศบาลแหลมฉบัง",
+    "area": "ต.ทุ่งสุขลา อ.ศรีราชา, ชลบุรี"
+  },
+  "33T": {
+    "nameEN": "Health Promotion Hospital Bankhaohin",
+    "nameTH": "โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านเขาหิน",
+    "area": "ต.บ่อวิน อ.ศรีราชา, ชลบุรี"
+  },
+  "34T": {
+    "nameEN": "Environment Agency Section 13, Chonburi",
+    "nameTH": "สำนักงานสิ่งแวดล้อมภาคที่ 13",
+    "area": "ต.บ้านสวน อ.เมือง, ชลบุรี"
+  },
+  "117T": {
+    "nameEN": "Chalermprakiat Rama IX Park",
+    "nameTH": "สวนสาธารณะเฉลิมพระเกียรติ ร. 9",
+    "area": "ต.บ้านกล้วย อ.เมือง, ชัยนาท"
+  },
+  "108T": {
+    "nameEN": "Mueang Chaiyaphum Municipality Stadium",
+    "nameTH": "สนามกีฬาเทศบาลเมืองชัยภูมิ",
+    "area": "ต.ในเมือง อ.เมืองชัยภูมิ, ชัยภูมิ"
+  },
+  "118T": {
+    "nameEN": "Sports Stadium, Chumphon Province",
+    "nameTH": "สนามกีฬา จ.ชุมพร",
+    "area": "ต.ท่าตะเภา อ.เมือง, จ.ชุมพร"
+  },
+  "93T": {
+    "nameEN": "Polytechnic College, Trang",
+    "nameTH": "วิทยาลัยสารพัดช่างตรัง",
+    "area": "ต.นาตาล่วง อ.เมือง, ตรัง"
+  },
+  "87T": {
+    "nameEN": "Trat Provincial Central Stadium",
+    "nameTH": "สนามกีฬากลางจังหวัดตราด",
+    "area": "ต.บางพระ อ.เมือง, ตราด"
+  },
+  "76T": {
+    "nameEN": "Non-Formal Education Centre, Mea Sot",
+    "nameTH": "ศูนย์การศึกษานอกโรงเรียน",
+    "area": "ต.แม่ปะ อ.แม่สอด, ตาก"
+  },
+  "105T": {
+    "nameEN": "Nakhon Nayok Municipality Public Health Service Center",
+    "nameTH": "ศูนย์บริการสาธารณสุขเทศบาลเมืองนครนายก",
+    "area": "ต.บ้านใหญ่ อ.เมือง, นครนายก"
+  },
+  "81T": {
+    "nameEN": "Water reservoir",
+    "nameTH": "อ่างเก็บน้ำประปา",
+    "area": "ต.นครปฐม อ.เมือง, นครปฐม"
+  },
+  "88T": {
+    "nameEN": "Meteorological stations, Nakhon Phanom",
+    "nameTH": "สถานีอุตุนิยมวิทยานครพนม",
+    "area": "ต.ในเมือง อ.เมือง, นครพนม"
+  },
+  "47T": {
+    "nameEN": "Municipal Waste Water Pumping Station",
+    "nameTH": "สถานีสูบน้ำประตูพลแสน",
+    "area": "ต.ในเมือง อ.เมือง, นครราชสีมา"
+  },
+  "89T": {
+    "nameEN": "Elderly Health Rehabilitation Center",
+    "nameTH": "ศูนย์ฟื้นฟูสุขภาพผู้สูงอายุ",
+    "area": "ต.คลัง อ.เมือง, นครศรีธรรมราช"
+  },
+  "41T": {
+    "nameEN": "Nakhonsawan Irrigation Project",
+    "nameTH": "โครงการชลประทานนครสวรรค์",
+    "area": "ต.ปากน้ำโพ อ.เมือง, นครสวรรค์"
+  },
+  "13T": {
+    "nameEN": "Department of Disease Control",
+    "nameTH": "กรมควบคุมโรค",
+    "area": "ต.ตลาดขวัญ อ.เมือง, นนทบุรี"
+  },
+  "22T": {
+    "nameEN": "Sukhothai Thammathirat Open University",
+    "nameTH": "มหาวิทยาลัยสุโขทัยธรรมาธิราช",
+    "area": "ต.บางพูด อ.ปากเกร็ด, นนทบุรี"
+  },
+  "62T": {
+    "nameEN": "City Hall, Narathiwat",
+    "nameTH": "ศาลากลางจังหวัดนราธิวาส",
+    "area": "ต.บางนาค อ.เมือง, นราธิวาส"
+  },
+  "67T": {
+    "nameEN": "Municipality Office, Nan",
+    "nameTH": "สำนักงานเทศบาลเมืองน่าน",
+    "area": "ต.ในเวียง อ.เมือง, น่าน"
+  },
+  "75T": {
+    "nameEN": "Chalermprakiet Hospital",
+    "nameTH": "โรงพยาบาลเฉลิมพระเกียรติ",
+    "area": "ต.ห้วยโก๋น อ.เฉลิมพระเกียรติ, น่าน"
+  },
+  "106T": {
+    "nameEN": "Nong Bueng Kan Park",
+    "nameTH": "สวนสาธารณะหนองบึงกาฬ",
+    "area": "ต.บึงกาฬ อ.เมือง, จ.บึงกาฬ"
+  },
+  "101T": {
+    "nameEN": "Buriram City Hall",
+    "nameTH": "ศาลากลางจังหวัดบุรีรัมย์",
+    "area": "ต.เสม็ด อ.เมือง, บุรีรัมย์"
+  },
+  "20T": {
+    "nameEN": "Bangkok University Rangsit Campus",
+    "nameTH": "มหาวิทยาลัยกรุงเทพ วิทยาเขตรังสิต",
+    "area": "ต.คลองหนึ่ง อ.คลองหลวง, ปทุมธานี"
+  },
+  "103T": {
+    "nameEN": "Hua Hin Weather Station Prachuap Khiri Khan Meteorological Station",
+    "nameTH": "สถานีตรวจอากาศหัวหิน สถานีอุตุนิยมวิทยาประจวบคีรีขันธ์",
+    "area": "ต.หัวหิน อ.หัวหิน, ประจวบคิรีขันธ์"
+  },
+  "77T": {
+    "nameEN": "Bu Yai Bai Hall Station",
+    "nameTH": "ศาลาประชาคมบ้านบุยายใบ",
+    "area": "ต.ท่าตูม อ.ศรีมหาโพธิ, ปราจีนบุรี"
+  },
+  "121T": {
+    "nameEN": "Pattani Provincial Forestry Center",
+    "nameTH": "ศูนย์ป่าไม้จังหวัดปัตตานี",
+    "area": "ต.รูสะมิแล อ.เมือง, ปัตตานี"
+  },
+  "21T": {
+    "nameEN": "Ayutthaya Witthayalai School",
+    "nameTH": "โรงเรียนอยุธยาวิทยาลัย",
+    "area": "ต.ประตูชัย อ.พระนครศรีอยุธยา, พระนครศรีอยุธยา"
+  },
+  "O65": {
+    "nameEN": "Wat Thong Song Tham Child Development Center",
+    "nameTH": "ศูนย์พัฒนาเด็กเล็กวัดทองทรงธรรม",
+    "area": "ต.คลองสะแก, อ.นครหลวง, พระนครศรีอยุธยา"
+  },
+  "70T": {
+    "nameEN": "Phayao Provincial, Phayao",
+    "nameTH": "สนามกีฬาจังหวัดพะเยา",
+    "area": "ต.บ้านต๋อม อ.เมือง, พะเยา"
+  },
+  "M10": {
+    "nameEN": "Phaya Ngam Muang Auditorium, University of Phayao",
+    "nameTH": "หอประชุมพญางำเมือง มหาวิทยาลัยพะเยา",
+    "area": "ต.แม่กา อ.เมือง, พะเยา"
+  },
+  "O24": {
+    "nameEN": "Phangnga Provincial Government Center",
+    "nameTH": "ศูนย์ราชการจังหวัดพังงา",
+    "area": "ต.ถ้ำน้ำผุด อ.เมือง, พังงา"
+  },
+  "120T": {
+    "nameEN": "Phatthalung Provincial Stadium",
+    "nameTH": "สนามกีฬากลางจังหวัดพัทลุง",
+    "area": "ต.เขาเจียก อ.เมือง, พัทลุง"
+  },
+  "95T": {
+    "nameEN": "Phichit Provincial , Phichit",
+    "nameTH": "สนามกีฬาจังหวัดพิจิตร",
+    "area": "ต.ในเมือง อ.เมือง, พิจิตร"
+  },
+  "86T": {
+    "nameEN": "Chom Nan Chaloem Phrakiat Public Park",
+    "nameTH": "สวนชมน่านเฉลิมพระเกียรติ",
+    "area": "ต.ในเมือง อ.เมือง, พิษณุโลก"
+  },
+  "43T": {
+    "nameEN": "Municipal Health Center",
+    "nameTH": "ศูนย์บริการสาธารณสุขเทศบาลภูเก็ต",
+    "area": "ต.ตลาดใหญ่ อ.เมือง, ภูเก็ต"
+  },
+  "114T": {
+    "nameEN": "Pramuan Suk Health Park",
+    "nameTH": "สวนสุขภาพประมวลสุข",
+    "area": "ต.ตลาด อ.เมือง, มหาสารคาม"
+  },
+  "102T": {
+    "nameEN": "Mukdahan Provincial Stadium",
+    "nameTH": "สนามกีฬากลางจังหวัดมุกดาหาร",
+    "area": "ต.มุกดาหาร อ.เมือง, มุกดาหาร"
+  },
+  "63T": {
+    "nameEN": "White Elephant Park",
+    "nameTH": "สนามโรงพิธีช้างเผือก",
+    "area": "ต.สะเตง อ.เมือง, ยะลา"
+  },
+  "78T": {
+    "nameEN": "child development centers, Betong",
+    "nameTH": "ศูนย์พัฒนาเด็กเล็กเทศบาลเมืองเบตง",
+    "area": "ต.เบตง อ.เบตง, ยะลา"
+  },
+  "109T": {
+    "nameEN": "Phaya Thaen Public Park",
+    "nameTH": "สวนสาธารณะพญาแถน",
+    "area": "ต.ในเมือง,อ.เมือง, ยโสธร"
+  },
+  "O29": {
+    "nameEN": "Ranong Municipal office",
+    "nameTH": "สำนักงานเทศบาลเมืองระนอง",
+    "area": "ต.เขานิเวศน์  อ.เมือง, ระนอง"
+  },
+  "28T": {
+    "nameEN": "Pluakdaeng District Health Office",
+    "nameTH": "สำนักงานสาธารณสุขอำเภอปลวกแดง",
+    "area": "ต.ปลวกแดง อ.ปลวกแดง, ระยอง"
+  },
+  "29T": {
+    "nameEN": "Health Promotion Hospital Maptaput",
+    "nameTH": "โรงพยาบาลส่งเสริมสุขภาพตำบลมาบตาพุด",
+    "area": "ต.มาบตาพุด อ.เมือง, ระยอง"
+  },
+  "30T": {
+    "nameEN": "Rayong Provincial Stadium",
+    "nameTH": "สนามกีฬากลางจังหวัดระยอง",
+    "area": "สนามกีฬากลางจังหวัดระยอง ต.เนินพระ อ.เมือง, ระยอง"
+  },
+  "31T": {
+    "nameEN": "Field Crop Research Center, Rayong",
+    "nameTH": "ศูนย์วิจัยพืชไร่ระยอง",
+    "area": "ต.ห้วยโป่ง อ.เมือง, ระยอง"
+  },
+  "74T": {
+    "nameEN": "Government Complex, Rayong",
+    "nameTH": "ศูนย์ราชการจังหวัดระยอง",
+    "area": "ศูนย์ราชการจังหวัดระยอง  ต.เนินพระ อ.เมือง, ระยอง"
+  },
+  "O38": {
+    "nameEN": "Khai Surasinghanat",
+    "nameTH": "ค่ายสุรสิงหนาท",
+    "area": "ต.ตะพง อ.เมือง, ระยอง"
+  },
+  "26T": {
+    "nameEN": "Environmental Office 8 ratchaburi",
+    "nameTH": "สำนักงานสิ่งแวดล้อมภาคที่8",
+    "area": "ต.หน้าเมือง อ.เมือง, ราชบุรี"
+  },
+  "113T": {
+    "nameEN": "Bueng Planchai",
+    "nameTH": "บึงพลาญชัย",
+    "area": "ต.ในเมือง อ.เมือง, ร้อยเอ็ด"
+  },
+  "99T": {
+    "nameEN": "Meteorological Station Lopburi",
+    "nameTH": "สถานีอุตุนิยมวิทยาลพบุรี",
+    "area": "ต.ทะเลชุบศร อ.เมือง, ลพบุรี"
+  },
+  "37T": {
+    "nameEN": "Meteorological stations, Lampang",
+    "nameTH": "สถานีอุตุนิยมวิทยาลำปาง",
+    "area": "ต.พระบาท อ.เมือง, ลำปาง"
+  },
+  "38T": {
+    "nameEN": "Health Promotion Hospital Sob Pad, Lampang",
+    "nameTH": "โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านสบป้าด",
+    "area": "ต.สบป้าด อ.แม่เมาะ, ลำปาง"
+  },
+  "39T": {
+    "nameEN": "Health Promotion Hospital Banthasri",
+    "nameTH": "โรงพยาบาลส่งเสริมสุขภาพตำบลท่าสี",
+    "area": "ต.บ้านดง อ.แม่เมาะ, ลำปาง"
+  },
+  "40T": {
+    "nameEN": "Provincial Waterworks Authority Mae Moh",
+    "nameTH": "การประปาส่วนภูมิภาคแม่เมาะ",
+    "area": "ต.แม่เมาะ อ.แม่เมาะ, ลำปาง"
+  },
+  "68T": {
+    "nameEN": "Meteorological Staions, Lamphun",
+    "nameTH": "อุตุนิยมวิทยาลำพูน",
+    "area": "ต.บ้านกลาง อ.เมือง, ลำพูน"
+  },
+  "O73": {
+    "nameEN": "Li District Office",
+    "nameTH": "บริเวณที่ว่าการอำเภอลี้",
+    "area": "ต.ลี้ อ.ลี้, ลำพูน"
+  },
+  "112T": {
+    "nameEN": "Sisaket Meteorological Center",
+    "nameTH": "สถานีอุตุนิยมวิทยาศรีสะเกษ",
+    "area": "ต.หนองครก อ.เมือง, ศรีสะเกษ"
+  },
+  "90T": {
+    "nameEN": "Meteorological stations, Sakon Nakhon",
+    "nameTH": "สถานีอุตุนิยมวิทยาสกลนคร",
+    "area": "ต.ธาตุนาเวง อ.เมือง, สกลนคร"
+  },
+  "44T": {
+    "nameEN": "Hat Yai Municipality",
+    "nameTH": "เทศบาลนครหาดใหญ่",
+    "area": "ต.หาดใหญ่ อ.หาดใหญ่, สงขลา"
+  },
+  "O28": {
+    "nameEN": "Chumchon Banpadang School",
+    "nameTH": "โรงเรียนชุมชนบ้านปาดังเบซาร์",
+    "area": "ต.ปาดังเบซาร์ อ.สะเดา, จ.สงขลา"
+  },
+  "80T": {
+    "nameEN": "City Hall, Satun",
+    "nameTH": "ศาลากลาง จ.สตูล",
+    "area": "ต.พิมาน อ.เมือง, สตูล"
+  },
+  "08T": {
+    "nameEN": "Prabadang Rehabiltation Center",
+    "nameTH": "ศูนย์ฟื้นฟูอาชีพคนพิการและทุพลภาพ",
+    "area": "ต.ทรงคนอง อ.พระประแดง, สมุทรปราการ"
+  },
+  "16T": {
+    "nameEN": "South Bangkok Power Plant",
+    "nameTH": "โรงไฟฟ้าพระนครใต้",
+    "area": "ต.บางโปรง อ.เมือง, สมุทรปราการ"
+  },
+  "17T": {
+    "nameEN": "Residence for Dept. of Mineral Resources",
+    "nameTH": "บ้านพักกรมอุตสาหกรรมพื้นฐานและการเหมืองแร่",
+    "area": "ต.ตลาด อ.พระประแดง, สมุทรปราการ"
+  },
+  "18T": {
+    "nameEN": "City Hall, Samut Prakan",
+    "nameTH": "ศาลากลางจังหวัดสมุทรปราการ",
+    "area": "ต.ปากน้ำ อ.เมือง, สมุทรปราการ"
+  },
+  "19T": {
+    "nameEN": "National Housing Authority Bangplee",
+    "nameTH": "การเคหะชุมชนเมืองใหม่บางพลี",
+    "area": "ต.บางเสาธง อ.บางเสาธง, สมุทรปราการ"
+  },
+  "84T": {
+    "nameEN": "Samut Songkhram Health Office",
+    "nameTH": "สำนักงานสาธารณสุขจังหวัดสมุทรสงคราม",
+    "area": "ต.ลาดใหญ่ อ.เมือง, สมุทรสงคราม"
+  },
+  "14T": {
+    "nameEN": "Highway District",
+    "nameTH": "แขวงการทางสมุทรสาคร",
+    "area": "ต.อ้อมน้อย อ.กระทุ่มแบน, สมุทรสาคร"
+  },
+  "27T": {
+    "nameEN": "Samut Sakhon Wittayalai School",
+    "nameTH": "โรงเรียนสมุทรสาครวิทยาลัย",
+    "area": "ต.มหาชัย อ.เมือง, สมุทรสาคร"
+  },
+  "24T": {
+    "nameEN": "Na Phralan Police Station",
+    "nameTH": "สถานีตำรวจภูธรตำบลหน้าพระลาน",
+    "area": "ต.หน้าพระลาน อ.เฉลิมพระเกียรติ, สระบุรี"
+  },
+  "25T": {
+    "nameEN": "Khao Noi Fire Station",
+    "nameTH": "สถานีดับเพลิงพระลักษณ์",
+    "area": "ต.ปากเพรียว อ.เมือง, สระบุรี"
+  },
+  "71T": {
+    "nameEN": "Kanjanapisek Park",
+    "nameTH": "สวนกาญจนาภิเษก ร.9 (ฝั่งสวนหิน)",
+    "area": "ต.อรัญประเทศ อ.อรัญประเทศ, สระแก้ว"
+  },
+  "104T": {
+    "nameEN": "SINGBURI SCHOOL",
+    "nameTH": "โรงเรียนสิงห์บุรี",
+    "area": "ต.บางมัญ อ.เมือง, สิงห์บุรี"
+  },
+  "85T": {
+    "nameEN": "Suphan Buri Provincial Central Stadium",
+    "nameTH": "สนามกีฬากลางจังหวัดสุพรรณบุรี",
+    "area": "ต.ดอนกำยาน อ.เมือง, สุพรรณบุรี"
+  },
+  "42T": {
+    "nameEN": "Environment Agency Section 14, Surat Thani",
+    "nameTH": "สำนักงานสิ่งแวดล้อมภาคที่ 14",
+    "area": "ต.มะขามเตี้ย อ.เมือง, สุราษฎร์ธานี"
+  },
+  "111T": {
+    "nameEN": "Surin Meteorological Center",
+    "nameTH": "สถานีอุตุนิยมวิทยาสุรินทร์",
+    "area": "ต.นอกเมือง, อ.เมือง, จ.สุรินทร์"
+  },
+  "96T": {
+    "nameEN": "Le Thai Community Park",
+    "nameTH": "สวนสาธารณะ ชุมชนเลอไทย",
+    "area": "ต.ธานี อ.เมือง, สุโขทัย"
+  },
+  "82T": {
+    "nameEN": "Nong Thin Public Park, Nong Khai",
+    "nameTH": "สวนสาธารณะหนองถิ่น",
+    "area": "ต.มีชัย อ.เมือง, หนองคาย"
+  },
+  "115T": {
+    "nameEN": "Nong Bua Lamphu Provincial Administrative Organization",
+    "nameTH": "องค์การริหารส่วนจังหวัดหนองบัวลำภู",
+    "area": "ต.หนองบัว อ.เมือง, หนองบัวลำภู"
+  },
+  "110T": {
+    "nameEN": "Amnat Charoen Municipality",
+    "nameTH": "สำนักงานเทศบาลเมืองอำนาจเจริญ",
+    "area": "ต.บุ่ง, อ.เมือง, จ.อำนาจเจริญ"
+  },
+  "91T": {
+    "nameEN": "Nong Prajak Public Park, Udon Thani",
+    "nameTH": "สวนสาธารณะหนองประจักษ์ อุดรธานี",
+    "area": "ต.หมากแข้ง อ.เมือง, อุดรธานี"
+  },
+  "92T": {
+    "nameEN": "72nd Anniversary King Bhumibol Public Park, Uttaradit",
+    "nameTH": "สวนมหามงคลเฉลิมพระชนมพรรษา 6 รอบ 5 ธันวาคม 2552 อุตรดิตถ์",
+    "area": "ต.ท่าอิฐ อ.เมือง, อุตรดิตถ์"
+  },
+  "98T": {
+    "nameEN": "Chaloem Phrakiat Park Station 80th birthday celebration",
+    "nameTH": "สถานีสวนเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัว เฉลิมพระชนมพรรษา 80 พรรษา",
+    "area": "ต.อุทัยใหม่ อ.เมือง, อุทัยธานี"
+  },
+  "O61": {
+    "nameEN": "Thap Luang Subdistrict Administrative Organization",
+    "nameTH": "องค์การบริหารส่วนตำบลทัพหลวง",
+    "area": "ต.ทัพหลวง อ.บ้านไร่, อุทัยธานี"
+  },
+  "83T": {
+    "nameEN": "OTOP Center, Ubon Ratchathani",
+    "nameTH": "ศูนย์แสดงและจำหน่ายสินค้า OTOP จังหวัดอุบลราชธานี",
+    "area": "ต.ในเมือง อ.เมือง, อุบลราชธานี"
+  },
+  "116T": {
+    "nameEN": "Chaloem Phra Kiat Water Park",
+    "nameTH": "สวนน้ำเฉลิมพระเกียรติ",
+    "area": "ต.ย่านซื่อ อ.เมือง, อ่างทอง"
+  },
+  "57T": {
+    "nameEN": "Natural Resources and Environment Office, Chiangrai",
+    "nameTH": "สำนักงานทรัพยากรธรรมชาติและสิ่งแวดล้อมจังหวัดเชียงราย",
+    "area": "ต.เวียง อ.เมือง, เชียงราย"
+  },
+  "73T": {
+    "nameEN": "Maesai Health Office",
+    "nameTH": "สำนักงานสาธารณสุขแม่สาย",
+    "area": "ต.เวียงพางคำ อ.แม่สาย, เชียงราย"
+  },
+  "O66": {
+    "nameEN": "Wiang Subdistrict Disaster Prevention and Mitigation Center",
+    "nameTH": "ศูนย์ป้องกันและบรรเทาสาธารณภัยเทศบาลตำบลเวียง",
+    "area": "ต.เวียง อ.เชียงของ, เชียงราย"
+  },
+  "O68": {
+    "nameEN": "Doi Tung Royal Palace, Mae Fah Luang District, Chiang Rai Province",
+    "nameTH": "พระตำหนักดอยตุงอำเภอแม่ฟ้าหลวงจังหวัดเชียงราย",
+    "area": "ต.แม่ฟ้าหลวง อ.แม่ฟ้าหลวง, เชียงราย"
+  },
+  "35T": {
+    "nameEN": "City Hall, Chiangmai",
+    "nameTH": "ศูนย์ราชการจังหวัดเชียงใหม่",
+    "area": "ต.ช้างเผือก อ.เมือง, เชียงใหม่"
+  },
+  "36T": {
+    "nameEN": "Yupparaj Wittayalai School",
+    "nameTH": "โรงเรียนยุพราชวิทยาลัย",
+    "area": "ต.ศรีภูมิ อ.เมือง, เชียงใหม่"
+  },
+  "O23": {
+    "nameEN": "Wiang Subdistrict Disaster Prevention and Mitigation Center",
+    "nameTH": "พระตำหนักภูพิงคราชนิเวศน์",
+    "area": "ต.สุเทพ อ.เมือง, จ.เชียงใหม่"
+  },
+  "O69": {
+    "nameEN": "Provincial Electricity Authority, Hot District Branch",
+    "nameTH": "การไฟฟ้าส่วนภูมิภาค สาขา อำเภอฮอด",
+    "area": "ต.หางดง อ.ฮอด, จ.เชียงใหม่"
+  },
+  "O71": {
+    "nameEN": "Debaratana Vejjanukul Hospital, Mae Chaem",
+    "nameTH": "โรงพยาบาลเทพรัตนเวชชานุกูล แม่แจ่ม",
+    "area": "ต.ช่างเคิ่ง อ.แม่แจ่ม, เชียงใหม่"
+  },
+  "O76": {
+    "nameEN": "Mueang Na Subdistrict Municipality Office",
+    "nameTH": "สำนักงานเทศบาลตำบลเมืองนะ",
+    "area": "ต.เมืองนะ อ.เชียงดาว, เชียงใหม่"
+  },
+  "O72": {
+    "nameEN": "Phetchaburi Municipality",
+    "nameTH": "สำนักงานเทศบาลเมืองเพชรบุรี",
+    "area": "ต.คลองกระแชง อ.เมือง, เพชรบุรี"
+  },
+  "97T": {
+    "nameEN": "Phetbura garden",
+    "nameTH": "สวนเพชบุระ",
+    "area": "ต.ในเมือง อ.เมือง, เพชรบูรณ์"
+  },
+  "72T": {
+    "nameEN": "60th Anniversary Queen Sirikit Public Park, Loei",
+    "nameTH": "สวนสาธารณะเฉลิมพระเกียรติ 60 พรรษามหาราชินี จังหวัดเลย",
+    "area": "ต.กุดป่อง อ.เมือง, เลย"
+  },
+  "69T": {
+    "nameEN": "Meteorology Center, Phrae",
+    "nameTH": "อุตุนิยมวิทยาจังหวัดแพร่",
+    "area": "ต.นาจักร อ.เมือง, แพร่"
+  },
+  "58T": {
+    "nameEN": "Natural Resources and Environment Office, Mae Hongson",
+    "nameTH": "สำนักงานทรัพยากรธรรมชาติและสิ่งแวดล้อมจังหวัดแม่ฮ่องสอน",
+    "area": "ต.จองคำ อ.เมือง, แม่ฮ่องสอน"
+  },
+  "O20": {
+    "nameEN": "Mae Sariang District Office",
+    "nameTH": "ที่ว่าการอำเภอแม่สะเรียง",
+    "area": "ต.แม่สะเรียง อ.แม่สะเรียง, แม่ฮ่องสอน"
+  },
+  "O75": {
+    "nameEN": "Pai Airport",
+    "nameTH": "ท่าอากาศยานปาย",
+    "area": "ต.เวียงใต้ อ.ปาย, แม่ฮ่องสอน"
+  },
+  "10T": {
+    "nameEN": "National Housing Authority Klongchan",
+    "nameTH": "เคหะชุมชนคลองจั่น",
+    "area": "แขวงคลองจั่น เขตบางกะปิ กทม."
+  },
+  "11T": {
+    "nameEN": "Dindaeng Air Quality Station",
+    "nameTH": "สถานีตรวจวัดคุณภาพอากาศดินแดง",
+    "area": "แขวงดินแดง เขตดินแดง กทม."
+  }
+}
